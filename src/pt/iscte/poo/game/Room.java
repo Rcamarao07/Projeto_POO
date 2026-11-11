@@ -2,12 +2,14 @@ package pt.iscte.poo.game;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
-import objects.Baba;
-import objects.Dirt;
+import objects.*;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 public class Room {
 
@@ -39,17 +41,89 @@ public class Room {
         Room r = new Room();
         r.setName(f.getName());
 
-        for (int i = 0; i <= 10; i++) {
-            ImageTile dirt = new Dirt(new Point2D(i, i));
-            r.addObject(dirt);
-            ImageTile dirt2 = new Dirt(new Point2D(10 - i, i));
-            r.addObject(dirt2);
+        try(Scanner sc = new Scanner(f)){
+            String reader;
+            if(!sc.hasNextLine()){
+                return null;
+            }
+                String tamanhoMapa = sc.nextLine();
+                String[] tamanho = tamanhoMapa.split(","); //conseguir tamanho do mapa
+                
+                int rows=Integer.parseInt(tamanho[1]); //dividir
+                int cols=Integer.parseInt(tamanho[0]);
+               
+                
+                for(int i=0;i<=rows;i++){ //preencher o chão todo
+                    for(int j=0;j<=cols;j++){
+                        ImageTile dirt= new Dirt(new Point2D(i,j));
+                        r.addObject(dirt);
+                    }
+                }
+                int j=0;
+                while(sc.hasNextLine()){
+                    reader= sc.nextLine().trim();
+
+                    for(int i =0;i<reader.length();i++){
+                        switch (reader.charAt(i)) {
+                            case 'X':
+                                ImageTile wall=new Wall(new Point2D(i,j));
+                                r.addObject(wall);
+                                break;
+                            case 'x':
+                                ImageTile crackedWall = new CrackedWall(new Point2D(i,j));
+                                r.addObject(crackedWall);
+                                break;
+                            case 'g':
+                                ImageTile grass= new Grass(new Point2D(i,j));
+                                r.addObject(grass);
+                                break;
+                            default:
+                                break;
+                        }
+                    
+                    }
+                    j++;
+                    if(reader.isEmpty()){
+                        break;
+                    }
+                }   
+                    
+                    while (sc.hasNextLine()) {
+                        reader=sc.nextLine().trim();
+                        if(reader.isEmpty()){
+                            break;
+                        }
+                        String[] partes = reader.split(",");
+                        Point2D position = new Point2D(Integer.parseInt(partes[1]),Integer.parseInt(partes[2]));
+                        switch (partes[0]) {
+                            case "baba":
+                                Baba baba=new Baba(position);
+                                r.addObject(baba);
+                                r.player=baba;
+                                break;
+                            case "box":
+                                ImageTile box= new Box(position);
+                                r.addObject(box);
+                                break;
+                            case "flag":
+                                ImageTile flag=new Flag(position);
+                                r.addObject(flag);
+                                break;
+                            case "word-box":
+                                ImageTile wordbox =new WordBox(position);
+                                r.addObject(wordbox);
+                                break;
+                            case "word-is":
+            
+                            default:
+                                break;
+                        }
+                    }
+                
+            
+        }catch(FileNotFoundException e){
+            System.out.println("File not found");
         }
-
-        Baba baba = new Baba(new Point2D(5, 5));
-        r.addObject(baba);
-
-        r.player = baba;
         return r;
     }
 

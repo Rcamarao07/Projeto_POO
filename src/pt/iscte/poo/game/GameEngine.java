@@ -52,9 +52,6 @@ public class GameEngine implements Observer {
     public void updateGUI() {
         if (currentRoom != null) {
             ImageGUI.getInstance().clearImages();
-            for (var o : currentRoom.getObjects()) {
-                System.out.println(o.getClass().getSimpleName() + " -> " + o.getPosition());
-            }
             ImageGUI.getInstance().addImages(currentRoom.getObjects());
         }
     }
