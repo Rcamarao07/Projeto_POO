@@ -6,13 +6,13 @@ import pt.iscte.poo.utils.Point2D;
 
 import java.util.Random;
 
-public class Baba implements ImageTile {
+public class Baba extends GameObject {
 
     private Point2D position;
     private String direction = "r";
 
     public Baba(Point2D position) {
-        this.position = position;
+        super(position);
     }
 
     @Override
@@ -22,7 +22,7 @@ public class Baba implements ImageTile {
 
     @Override
     public Point2D getPosition() {
-        return position;
+        return super.getPosition();
     }
 
     @Override
