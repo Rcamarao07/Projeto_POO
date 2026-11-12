@@ -5,6 +5,7 @@ import pt.iscte.poo.utils.Point2D;
 
 public abstract class GameObject implements ImageTile {
     private Point2D position;
+
     public GameObject(Point2D position) {
         this.position = position;
     }
@@ -18,7 +19,6 @@ public abstract class GameObject implements ImageTile {
     }
     public void setPosition(Point2D ponto){
         this.position=ponto;
-    
     }
 
 
