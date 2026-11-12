@@ -3,7 +3,8 @@ package objects;
 import pt.iscte.poo.utils.Point2D;
 
 public class Flag extends GameObject{
-
+    
+    private boolean isTransposable;
     public Flag(Point2D position) {
        super(position);
     }

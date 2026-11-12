@@ -2,7 +2,8 @@ package objects;
 import pt.iscte.poo.utils.Point2D;
 
 public class WordIs extends GameObject{
-
+    
+    private boolean isTransposable;
     public WordIs(Point2D position) {
        super(position);
     }

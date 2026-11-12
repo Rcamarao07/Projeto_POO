@@ -6,7 +6,8 @@ import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 public class Bomb extends GameObject {
-
+    
+    private boolean isTransposable;
     private Point2D position;
     private String direction = "r";
 

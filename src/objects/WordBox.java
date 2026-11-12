@@ -2,6 +2,7 @@ package objects;
 import  pt.iscte.poo.utils.Point2D;
 public class WordBox extends GameObject{
 
+    private boolean isTransposable;
     public WordBox(Point2D position) {
        super(position);
     }
