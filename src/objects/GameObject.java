@@ -5,7 +5,6 @@ import pt.iscte.poo.utils.Point2D;
 
 public abstract class GameObject implements ImageTile {
     private Point2D position;
-    private boolean isTransposable;
     public GameObject(Point2D position) {
         this.position = position;
     }
