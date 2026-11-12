@@ -2,13 +2,14 @@ package objects;
 import  pt.iscte.poo.utils.Point2D;
 public class WordBox extends GameObject{
 
-        public WordBox(Point2D position) {
+    private boolean isTransposable;
+    public WordBox(Point2D position) {
        super(position);
     }
 
     @Override
     public String getName() {
-        return "wordbox";
+        return "word-box";
     }
 
     @Override
