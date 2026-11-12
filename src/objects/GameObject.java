@@ -9,11 +9,16 @@ public abstract class GameObject implements ImageTile {
         this.position = position;
     }
     
-    public String getName() {
-        return this.getClass().getSimpleName();
-    }
+    public abstract String getName();
+        
+    public abstract int getLayer();
+
     public Point2D getPosition(){
         return position;
+    }
+    public void setPosition(Point2D ponto){
+        this.position=ponto;
+    
     }
 
 

@@ -53,8 +53,8 @@ public class Room {
                 int cols=Integer.parseInt(tamanho[0]);
                
                 
-                for(int i=0;i<=rows;i++){ //preencher o chão todo
-                    for(int j=0;j<=cols;j++){
+                for(int i=0;i<cols;i++){ //preencher o chão todo
+                    for(int j=0;j<rows;j++){
                         ImageTile dirt= new Dirt(new Point2D(i,j));
                         r.addObject(dirt);
                     }
@@ -76,6 +76,10 @@ public class Room {
                             case 'g':
                                 ImageTile grass= new Grass(new Point2D(i,j));
                                 r.addObject(grass);
+                                break;
+                            case 'H':
+                                ImageTile hole=new Hole(new Point2D(i,j));
+                                r.addObject(hole);
                                 break;
                             default:
                                 break;
@@ -101,6 +105,10 @@ public class Room {
                                 r.addObject(baba);
                                 r.player=baba;
                                 break;
+                            case "bomb":
+                                ImageTile bomb=new Bomb(position);
+                                r.addObject(bomb);
+                                break;
                             case "box":
                                 ImageTile box= new Box(position);
                                 r.addObject(box);
@@ -109,12 +117,26 @@ public class Room {
                                 ImageTile flag=new Flag(position);
                                 r.addObject(flag);
                                 break;
-                            case "word-box":
-                                ImageTile wordbox =new WordBox(position);
-                                r.addObject(wordbox);
+                            case "wordBox":
+                                ImageTile wordBox =new WordBox(position);
+                                r.addObject(wordBox);
                                 break;
-                            case "word-is":
-            
+                            case "wordIs":
+                                ImageTile wordIs = new WordIs(position);
+                                r.addObject(wordIs);
+                                break;
+                            case "wordWin":
+                                ImageTile wordWin=new WordWin(position);
+                                r.addObject(wordWin);
+                                break;
+                            case "wordStop":
+                                ImageTile wordStop = new WordStop(position);
+                                r.addObject(wordStop);
+                                break;
+                            case "wordMove":
+                                ImageTile wordMove = new WordMove(position);
+                                r.addObject(wordMove);
+                                break;
                             default:
                                 break;
                         }
