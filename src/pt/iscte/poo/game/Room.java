@@ -13,7 +13,7 @@ import java.util.Scanner;
 
 public class Room {
 
-    private List<ImageTile> objects;
+    private List<GameObject> objects;
     private String roomName;
     private Baba player;
 
@@ -29,11 +29,11 @@ public class Room {
         return roomName;
     }
 
-    public void addObject(ImageTile obj) {
+    public void addObject(GameObject obj) {
         objects.add(obj);
     }
 
-    public List<ImageTile> getObjects() {
+    public List<GameObject> getObjects() {
         return objects;
     }
 
@@ -55,7 +55,7 @@ public class Room {
                 
                 for(int i=0;i<cols;i++){ //preencher o chão todo
                     for(int j=0;j<rows;j++){
-                        ImageTile dirt= new Dirt(new Point2D(i,j));
+                        GameObject dirt= new Dirt(new Point2D(i,j));
                         r.addObject(dirt);
                     }
                 }
@@ -66,19 +66,19 @@ public class Room {
                     for(int i =0;i<reader.length();i++){
                         switch (reader.charAt(i)) {
                             case 'X':
-                                ImageTile wall=new Wall(new Point2D(i,j));
+                                GameObject wall=new Wall(new Point2D(i,j));
                                 r.addObject(wall);
                                 break;
                             case 'x':
-                                ImageTile crackedWall = new CrackedWall(new Point2D(i,j));
+                                GameObject crackedWall = new CrackedWall(new Point2D(i,j));
                                 r.addObject(crackedWall);
                                 break;
                             case 'g':
-                                ImageTile grass= new Grass(new Point2D(i,j));
+                                GameObject grass= new Grass(new Point2D(i,j));
                                 r.addObject(grass);
                                 break;
                             case 'H':
-                                ImageTile hole=new Hole(new Point2D(i,j));
+                                GameObject hole=new Hole(new Point2D(i,j));
                                 r.addObject(hole);
                                 break;
                             default:
@@ -106,35 +106,35 @@ public class Room {
                                 r.player=baba;
                                 break;
                             case "bomb":
-                                ImageTile bomb=new Bomb(position);
+                                GameObject bomb=new Bomb(position);
                                 r.addObject(bomb);
                                 break;
                             case "box":
-                                ImageTile box= new Box(position);
+                                GameObject box= new Box(position);
                                 r.addObject(box);
                                 break;
                             case "flag":
-                                ImageTile flag=new Flag(position);
+                                GameObject flag=new Flag(position);
                                 r.addObject(flag);
                                 break;
                             case "wordBox":
-                                ImageTile wordBox =new WordBox(position);
+                                GameObject wordBox =new WordBox(position);
                                 r.addObject(wordBox);
                                 break;
                             case "wordIs":
-                                ImageTile wordIs = new WordIs(position);
+                                GameObject wordIs = new WordIs(position);
                                 r.addObject(wordIs);
                                 break;
                             case "wordWin":
-                                ImageTile wordWin=new WordWin(position);
+                                GameObject wordWin=new WordWin(position);
                                 r.addObject(wordWin);
                                 break;
                             case "wordStop":
-                                ImageTile wordStop = new WordStop(position);
+                                GameObject wordStop = new WordStop(position);
                                 r.addObject(wordStop);
                                 break;
                             case "wordMove":
-                                ImageTile wordMove = new WordMove(position);
+                                GameObject wordMove = new WordMove(position);
                                 r.addObject(wordMove);
                                 break;
                             default:

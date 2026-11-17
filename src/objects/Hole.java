@@ -4,6 +4,7 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Hole extends GameObject {
 
+    
     public Hole(Point2D position) {
        super(position);
     }
@@ -21,5 +22,9 @@ public class Hole extends GameObject {
     @Override
     public int getLayer() {
         return 5;
+    }
+    
+    public boolean isTransposable(){
+        return true;
     }
 }

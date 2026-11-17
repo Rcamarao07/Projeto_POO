@@ -23,4 +23,8 @@ public class WordStop extends GameObject {
         return 5;
     }
 
+    public boolean isTransposable(){
+        return false;
+    }
+
 }

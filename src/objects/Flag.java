@@ -1,8 +1,7 @@
 package objects;
+import pt.iscte.poo.utils.*;
 
-import pt.iscte.poo.utils.Point2D;
-
-public class Flag extends GameObject{
+public class Flag extends MobileObject{
 
     public Flag(Point2D position) {
        super(position);
@@ -22,5 +21,15 @@ public class Flag extends GameObject{
     public int getLayer() {
         return 5;
     }
+
+    @Override 
+    public void move(Direction d){
+
+    }
+    
+    public boolean isTransposable(){
+        return false;
+    }
+
 
 }

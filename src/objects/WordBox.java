@@ -20,4 +20,8 @@ public class WordBox extends GameObject{
     public int getLayer() {
         return 5;
     }
+
+    public boolean isTransposable(){
+        return false;
+    }
 }

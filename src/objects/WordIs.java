@@ -21,5 +21,8 @@ public class WordIs extends GameObject{
     public int getLayer() {
         return 5;
     }
-
+    
+    public boolean isTransposable(){
+        return false;
+    }
 }

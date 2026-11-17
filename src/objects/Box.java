@@ -1,9 +1,11 @@
 package objects;
 
+import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
-public class Box extends GameObject{
-
+public class Box extends MobileObject{
+    
+   
     public Box(Point2D position) {
        super(position);
     }
@@ -22,4 +24,16 @@ public class Box extends GameObject{
     public int getLayer() {
         return 10;
     }
+
+
+    @Override
+    public void move(Direction d) {
+        
+    }
+
+    @Override 
+    public boolean isTransposable(){
+        return false;
+    }
+    
 }

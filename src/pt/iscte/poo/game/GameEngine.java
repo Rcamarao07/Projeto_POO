@@ -2,7 +2,7 @@ package pt.iscte.poo.game;
 
 import java.awt.event.KeyEvent;
 import java.io.File;
-
+import objects.MobileObject;
 import objects.Baba;
 import objects.Wall;
 import objects.GameObject;
@@ -35,25 +35,12 @@ public class GameEngine implements Observer {
 
         if (ImageGUI.getInstance().wasKeyPressed()) {
             int k = ImageGUI.getInstance().keyPressed();
-
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
-                Direction d = Direction.directionFor(k);
-
-                boolean isPassable=true;
-                GameObject player= getPlayer();
-
-                Point2D pos= player.getPosition().plus(d.asVector()); // obter a posicao que o jogador quer ir
-                for(ImageTile object : currentRoom.getObjects()){ // ver todos os objetos do Room
-                    if(object.getPosition().equals(pos)){ // verificar se onde o jogador vai existe um objeto
-                        if(object instanceof Wall){
-                            isPassable=false; //verificar se é parede
-                            break;
-                        }
-                    }
-                }
-                if(isPassable){
-                getPlayer().move(d);
-                updateGUI();
+                Direction d = Direction.directionFor(k); 
+                Baba player= getPlayer(); //instanciar o Baba
+                if(player.canMove(d,currentRoom)){ //verificar se ele pode-se mexer
+                    getPlayer().move(d); //mexer
+                    updateGUI();
                 }
             
             }

@@ -4,6 +4,7 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Grass extends GameObject{
 
+    private boolean IsTransposable;
     public Grass(Point2D position) {
        super(position);
     }
@@ -21,6 +22,11 @@ public class Grass extends GameObject{
     @Override
     public int getLayer() {
         return 10;
+    }
+
+    @Override 
+    public boolean isTransposable(){
+        return true;
     }
 
 }

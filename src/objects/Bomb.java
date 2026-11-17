@@ -5,7 +5,7 @@ import java.util.Random;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
-public class Bomb extends GameObject {
+public class Bomb extends MobileObject {
     
     private boolean isTransposable;
     private Point2D position;
@@ -33,6 +33,10 @@ public class Bomb extends GameObject {
     public void move(Direction d) {
         Random rand = new Random();
         position = new Point2D(rand.nextInt(10), rand.nextInt(10));
+    }
+
+    public boolean isTransposable(){
+        return false;
     }
 
 }

@@ -4,7 +4,7 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Dirt extends GameObject {
     
-    
+    public boolean IsTransposable;
     public Dirt(Point2D position) {
        super(position);
     }
@@ -23,4 +23,9 @@ public class Dirt extends GameObject {
     public int getLayer() {
         return 5;
     }
+
+    public boolean isTransposable(){
+        return true;
+    }
+   
 }
