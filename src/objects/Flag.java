@@ -1,10 +1,11 @@
 package objects;
+import pt.iscte.poo.game.Room;
 import pt.iscte.poo.utils.*;
 
 public class Flag extends MobileObject{
 
-    public Flag(Point2D position) {
-       super(position);
+    public Flag(Point2D position,Room room) {
+       super(position,room);
     }
 
     @Override

@@ -1,14 +1,16 @@
 package objects;
 
+import pt.iscte.poo.game.Room;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 public abstract class GameObject implements ImageTile {
     private Point2D position;
-
-    public GameObject(Point2D position) {
+    private Room room;
+    public GameObject(Point2D position,Room room) {
         this.position = position;
+        this.room=room;
     }
     
     public abstract String getName();
@@ -20,6 +22,10 @@ public abstract class GameObject implements ImageTile {
     }
     public void setPosition(Point2D ponto){
         this.position=ponto;
+    }
+    
+    public Room getRoom(){
+        return room;
     }
 
     public abstract boolean isTransposable();

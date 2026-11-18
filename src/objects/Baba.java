@@ -1,5 +1,6 @@
 package objects;
 
+import pt.iscte.poo.game.Room;
 import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
@@ -11,8 +12,9 @@ public class Baba extends MobileObject {
     private String direction = "r";
 
 
-    public Baba(Point2D position) {
-        super(position);
+    public Baba(Point2D position,Room room) {
+        super(position,room);
+        
     }
 
     @Override
@@ -31,7 +33,7 @@ public class Baba extends MobileObject {
     }
 
     public void move(Direction d) {
-       Point2D next = getPosition().plus(d.asVector()); //calcular nova posicao atraves da antiga e do vetor 
+        Point2D next = getPosition().plus(d.asVector()); //calcular nova posicao atraves da antiga e do vetor 
         setPosition(next);
         switch (d) {  // switch para conseguir mudar o sprite do baba
             case UP:    

@@ -38,11 +38,8 @@ public class GameEngine implements Observer {
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k); 
                 Baba player= getPlayer(); //instanciar o Baba
-                if(player.canMove(d,currentRoom)){ //verificar se ele pode-se mexer
-                    getPlayer().move(d); //mexer
-                    updateGUI();
-                }
-            
+                currentRoom.move(player,d);
+                
             }
         }
         int t = ImageGUI.getInstance().getTicks();
