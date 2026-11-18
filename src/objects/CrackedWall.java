@@ -1,11 +1,13 @@
 package objects;
 
+import pt.iscte.poo.game.Room;
 import pt.iscte.poo.utils.Point2D;
 
 public class CrackedWall extends GameObject {
 
-    public CrackedWall(Point2D position) {
-       super(position);
+    private boolean IsTransposable;
+    public CrackedWall(Point2D position,Room room) {
+       super(position,room);
     }
 
     @Override
@@ -22,4 +24,10 @@ public class CrackedWall extends GameObject {
     public int getLayer() {
         return 10;
     }
+
+    public boolean isTransposable(){
+        return true;
+    }
+
+   
 }
