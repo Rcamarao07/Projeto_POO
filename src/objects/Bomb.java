@@ -18,7 +18,7 @@ public class Bomb extends MobileObject implements Pushable {
 
     @Override
     public String getName() {
-        return "bomb-" + direction;
+        return "bomb";
     }
 
     @Override
