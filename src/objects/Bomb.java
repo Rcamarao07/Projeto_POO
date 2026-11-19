@@ -1,6 +1,5 @@
 package objects;
 
-import java.util.Random;
 
 import pt.iscte.poo.game.Room;
 import pt.iscte.poo.utils.Direction;
@@ -8,8 +7,6 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Bomb extends MobileObject implements Pushable {
     
-    private boolean isTransposable;
-    private Point2D position;
     private String direction = "r";
 
     public Bomb(Point2D position,Room room) {
@@ -40,7 +37,7 @@ public class Bomb extends MobileObject implements Pushable {
         return false;
     }
 
-    public boolean push(Direction d){
+    public boolean push(Direction d,GameObject pusher){
         return super.getRoom().move(this,d);
     }
 

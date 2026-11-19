@@ -39,7 +39,7 @@ public class Box extends MobileObject implements Pushable{
     }
 
     @Override
-    public boolean push(Direction d){
+    public boolean push(Direction d, GameObject pusher){
         return super.getRoom().move(this,d);
     }
     

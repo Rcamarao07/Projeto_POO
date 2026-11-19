@@ -2,15 +2,15 @@ package pt.iscte.poo.game;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 
 import objects.*;
-import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+import java.util.Set;
 
 public class Room {
 
@@ -19,6 +19,7 @@ public class Room {
     private Baba player;
     private int rows;
     private int cols;
+    private Set<WordType> activeRules= new HashSet<>();
 
     public Room() {
         objects = new ArrayList<>();
@@ -111,23 +112,23 @@ public class Room {
                                 r.addObject(flag);
                                 break;
                             case "wordBox":
-                                GameObject wordBox =new WordBox(position,r);
+                                GameObject wordBox =new Words(position,r,WordType.BOX);
                                 r.addObject(wordBox);
                                 break;
                             case "wordIs":
-                                GameObject wordIs = new WordIs(position,r);
+                                GameObject wordIs = new Words(position,r,WordType.IS);
                                 r.addObject(wordIs);
                                 break;
                             case "wordWin":
-                                GameObject wordWin=new WordWin(position,r);
+                                GameObject wordWin=new Words(position,r,WordType.WIN);
                                 r.addObject(wordWin);
                                 break;
                             case "wordStop":
-                                GameObject wordStop = new WordStop(position,r);
+                                GameObject wordStop = new Words(position,r,WordType.STOP);
                                 r.addObject(wordStop);
                                 break;
                             case "wordMove":
-                                GameObject wordMove = new WordMove(position,r);
+                                GameObject wordMove = new Words(position,r,WordType.MOVE);
                                 r.addObject(wordMove);
                                 break;
                             default:
@@ -152,7 +153,7 @@ public class Room {
         for(GameObject o: getObjectsAtPoint(pos)){
             if(!o.isTransposable()){
                 if(o instanceof Pushable){
-                    if(!((Pushable)o).push(d)){
+                    if( !((Pushable)o).push(d,obj)  ){
                         return false; // Não conseguiu empurrar o que estava a frente
                     }
                 }else{
@@ -177,6 +178,27 @@ public class Room {
         return point.getX()>=0 && point.getY()>=0 && point.getX()<cols && point.getY()<rows;
     }
     public Baba getPlayer() {
+
         return player;
     }
+    public Words getWordAt(Point2D pos){
+        List<GameObject> objectsInPoint = getObjectsAtPoint(pos);
+        for(GameObject o: objectsInPoint){
+            if(o instanceof Words){
+                return (Words)o;
+            }
+        }
+        return null;
+    }
+
+    public void checkRules(Point2D subjectPoint, Point2D propertyPoint){
+        Words subject = getWordAt(subjectPoint);
+        Words property = getWordAt(propertyPoint);
+        if(subject.getWordType().getProperty()==WordProperty.SUBJECT && property.getWordType().getProperty()==WordProperty.PROPERTY){
+            
+        }
+    }
+
+
+
 }

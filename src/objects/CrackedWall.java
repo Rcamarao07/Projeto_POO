@@ -5,7 +5,6 @@ import pt.iscte.poo.utils.Point2D;
 
 public class CrackedWall extends GameObject {
 
-    private boolean IsTransposable;
     public CrackedWall(Point2D position,Room room) {
        super(position,room);
     }
