@@ -2,15 +2,15 @@ package pt.iscte.poo.game;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 
 import objects.*;
-import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+import java.util.Set;
 
 public class Room {
 
@@ -19,6 +19,7 @@ public class Room {
     private Baba player;
     private int rows;
     private int cols;
+    private Set<WordType> activeRules= new HashSet<>();
 
     public Room() {
         objects = new ArrayList<>();
@@ -94,9 +95,13 @@ public class Room {
                         Point2D position= new Point2D(Integer.parseInt(partes[1]),Integer.parseInt(partes[2]));
                         switch (partes[0]) {
                             case "baba":
-                                Baba baba=new Baba(position,r);
+                                Baba baba=new Baba(position,r,partes[3]);
                                 r.addObject(baba);
                                 r.player=baba;
+                                break;
+                            case "rock":
+                                GameObject rock=new Rock(position, r);
+                                r.addObject(rock);
                                 break;
                             case "bomb":
                                 GameObject bomb=new Bomb(position,r);
@@ -111,23 +116,23 @@ public class Room {
                                 r.addObject(flag);
                                 break;
                             case "wordBox":
-                                GameObject wordBox =new WordBox(position,r);
+                                GameObject wordBox =new Words(position,r,WordType.BOX);
                                 r.addObject(wordBox);
                                 break;
                             case "wordIs":
-                                GameObject wordIs = new WordIs(position,r);
+                                GameObject wordIs = new Words(position,r,WordType.IS);
                                 r.addObject(wordIs);
                                 break;
                             case "wordWin":
-                                GameObject wordWin=new WordWin(position,r);
+                                GameObject wordWin=new Words(position,r,WordType.WIN);
                                 r.addObject(wordWin);
                                 break;
                             case "wordStop":
-                                GameObject wordStop = new WordStop(position,r);
+                                GameObject wordStop = new Words(position,r,WordType.STOP);
                                 r.addObject(wordStop);
                                 break;
                             case "wordMove":
-                                GameObject wordMove = new WordMove(position,r);
+                                GameObject wordMove = new Words(position,r,WordType.MOVE);
                                 r.addObject(wordMove);
                                 break;
                             default:
@@ -152,7 +157,8 @@ public class Room {
         for(GameObject o: getObjectsAtPoint(pos)){
             if(!o.isTransposable()){
                 if(o instanceof Pushable){
-                    if(!((Pushable)o).push(d)){
+                    Pushable push =(Pushable) o;
+                    if (!push.push(d,obj)  ){
                         return false; // Não conseguiu empurrar o que estava a frente
                     }
                 }else{
@@ -167,16 +173,78 @@ public class Room {
     public List<GameObject> getObjectsAtPoint(Point2D p){
         List<GameObject> objectsInPoint = new ArrayList<>();
         for(GameObject o:objects){
-            if(o.getPosition().equals(p)){
+            if(o.getPosition().equals(p)){ // ver que objetos estao naquele ponto exato e adicionar a lista para dar return
                 objectsInPoint.add(o);
             }
         }
         return objectsInPoint;
     }
     public boolean isInside(Point2D point){
-        return point.getX()>=0 && point.getY()>=0 && point.getX()<cols && point.getY()<rows;
+        return point.getX()>=0 && point.getY()>=0 && point.getX()<cols && point.getY()<rows; // ver e esta dentro dos limites do mapa
     }
     public Baba getPlayer() {
         return player;
+    }
+    public Words getWordAt(Point2D pos){
+        List<GameObject> objectsInPoint = getObjectsAtPoint(pos);
+        for(GameObject o: objectsInPoint){
+            if(o instanceof Words){ // verificar se e word
+                return (Words)o; // dar cast para conseguir dar return a uma word
+            }
+        }
+        return null;
+    }
+
+    public void checkRules(Point2D subjectPoint, Point2D propertyPoint){
+        Words subject = getWordAt(subjectPoint); // ver o sujeito, so deve ser box, mas meti para ser mais facil o codigo
+        Words property = getWordAt(propertyPoint); // ver a propriedade que esta ha frente do IS
+        if(subject == null || property == null){ // check
+            return;
+        }
+        if(subject.getWordType().getProperty()==WordProperty.SUBJECT && property.getWordType().getProperty()==WordProperty.PROPERTY){
+            activeRules.add(property.getWordType()); // adicionar as regras
+        }
+    }
+
+    public void updateRules(){
+        activeRules.clear();
+        for(GameObject o: objects){ 
+            if(o instanceof Words){ // ver onde ha objetos words na room
+                Words word= (Words) o;  // fazer um cast para conseguir usar as funcoes da classe
+                if(( word.getWordType().getProperty()==WordProperty.VERB)){ // verificar se e o IS
+                    Point2D pos= word.getPosition(); 
+                    checkRules(pos.plus(Direction.LEFT.asVector()),pos.plus(Direction.RIGHT.asVector())); //verificar esqeurda e direita
+                    checkRules(pos.plus(Direction.UP.asVector()),pos.plus(Direction.DOWN.asVector())); // cima e baixo
+                }
+            }
+        }
+        System.out.println(activeRules);
+    }
+
+    public boolean hasRule(WordType rule){
+        return activeRules.contains(rule);
+    }
+
+    public boolean checkWin(){
+        if(!this.hasRule(WordType.WIN)){ // se nao tiver a Win rule nao vale a pena verificar o resto dos objetos
+            return false;
+        }
+    
+        Point2D posPlayer= this.getPlayer().getPosition(); 
+        List<GameObject> objectsInPosPlayer = this.getObjectsAtPoint(posPlayer);
+        for(GameObject o : objectsInPosPlayer){ // ver em todos os objectos no mesmo sitio que o Baba que sao box
+            if(o instanceof Box)
+                if( this.hasRule(WordType.WIN)) // verificar se estao na mesma posicao que o Baba e a rule de Win esta ativa
+                    return true;
+        }
+        return false;
+    }
+
+    public boolean hasRuleConflict(){
+        if(hasRule(WordType.MOVE)&& hasRule(WordType.WIN))
+            return true;
+        if(hasRule(WordType.STOP)&& hasRule(WordType.MOVE))
+            return true;
+        return false;
     }
 }

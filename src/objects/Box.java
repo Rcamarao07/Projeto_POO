@@ -6,7 +6,6 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Box extends MobileObject implements Pushable{
     
-    private boolean canMove;
     public Box(Point2D position,Room room) {
       super(position,room);
     }
@@ -35,12 +34,21 @@ public class Box extends MobileObject implements Pushable{
 
     @Override 
     public boolean isTransposable(){
-        return false;
+        if(super.getRoom().hasRule(WordType.STOP) || super.getRoom().hasRule(WordType.MOVE)){
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public boolean push(Direction d){
-        return super.getRoom().move(this,d);
+    public boolean push(Direction d, GameObject pusher){
+        if(super.getRoom().hasRule(WordType.STOP) ){
+            return false;
+        }
+        if(super.getRoom().hasRule(WordType.MOVE)){
+           return super.getRoom().move(this, d);
+        }
+        return false;
     }
     
 }

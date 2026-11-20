@@ -1,18 +1,15 @@
 package objects;
 
 import pt.iscte.poo.game.Room;
-import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
-
-import java.util.Random;
 
 public class Baba extends MobileObject {
 
     private String direction = "r";
 
 
-    public Baba(Point2D position,Room room) {
+    public Baba(Point2D position,Room room,String direction) {
         super(position,room);
         
     }

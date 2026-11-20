@@ -4,15 +4,15 @@ import pt.iscte.poo.game.Room;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
-public class WordWin extends MobileObject {
+public class Rock extends MobileObject implements Pushable {
 
-    public WordWin(Point2D position,Room room) {
-       super(position,room);
+    public Rock(Point2D position,Room room) {
+      super(position,room);
     }
 
     @Override
     public String getName() {
-        return "word-win";
+        return "rock";
     }
 
     @Override
@@ -22,12 +22,9 @@ public class WordWin extends MobileObject {
 
     @Override
     public int getLayer() {
-        return 5;
+        return 10;
     }
 
-    public boolean isTransposable(){
-        return false;
-    }
 
     @Override
     public void move(Direction d) {
@@ -35,5 +32,13 @@ public class WordWin extends MobileObject {
         setPosition(next);
     }
 
+    @Override 
+    public boolean isTransposable(){
+        return false;
+    }
 
+    @Override
+    public boolean push(Direction d, GameObject pusher){
+        return super.getRoom().move(this,d);
+    }
 }

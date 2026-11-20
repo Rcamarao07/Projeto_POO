@@ -5,7 +5,7 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Grass extends GameObject{
 
-    private boolean IsTransposable;
+
     public Grass(Point2D position,Room room) {
        super(position,room);
     }
