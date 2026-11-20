@@ -9,7 +9,7 @@ public class Baba extends MobileObject {
     private String direction = "r";
 
 
-    public Baba(Point2D position,Room room) {
+    public Baba(Point2D position,Room room,String direction) {
         super(position,room);
         
     }

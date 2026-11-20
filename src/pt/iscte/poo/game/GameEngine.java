@@ -17,7 +17,7 @@ public class GameEngine implements Observer {
     private int lastTickProcessed = 0;
 
     private GameEngine() {
-        currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room0.txt"));
+        currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room2.txt"));
         updateGUI();
     }
 
@@ -41,6 +41,8 @@ public class GameEngine implements Observer {
         while (lastTickProcessed < t) {
             processTick();
         }
+        currentRoom.updateRules();
+        currentRoom.checkWin();
         ImageGUI.getInstance().update();
     }
 
