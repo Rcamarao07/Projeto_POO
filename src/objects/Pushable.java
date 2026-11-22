@@ -1,0 +1,10 @@
+package objects;
+
+import pt.iscte.poo.utils.Direction;
+
+
+public interface Pushable {
+
+    public boolean push(Direction d,GameObject pusher);
+    
+}
