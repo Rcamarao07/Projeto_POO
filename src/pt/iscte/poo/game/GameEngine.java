@@ -10,14 +10,15 @@ import pt.iscte.poo.utils.Direction;
 
 public class GameEngine implements Observer {
 
-    private static GameEngine INSTANCE = new GameEngine();
+    private static final GameEngine INSTANCE = new GameEngine();
     private static final String ROOMS_DIRECTORY = "rooms";
 
     private Room currentRoom;
     private int lastTickProcessed = 0;
+    private int moves = 0;
 
     private GameEngine() {
-        currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room2.txt"));
+        currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room0.txt"));
         updateGUI();
     }
 
@@ -33,7 +34,10 @@ public class GameEngine implements Observer {
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k); 
                 Baba player= getPlayer(); //instanciar o Baba
-                currentRoom.move(player,d);
+                if (currentRoom.move(player, d)) {   // so conta se o Baba se mexeu mesmo
+                    moves++;                           // soma 1
+                    ImageGUI.getInstance().setStatusMessage("Moves: " + moves);
+                }
                 
             }
         }
@@ -42,7 +46,9 @@ public class GameEngine implements Observer {
             processTick();
         }
         currentRoom.updateRules();
-        currentRoom.checkWin();
+        if (currentRoom.checkWin()) {
+            ImageGUI.getInstance().setStatusMessage("Ganhaste o nivel!");
+        }
         ImageGUI.getInstance().update();
     }
 

@@ -15,21 +15,10 @@ public class Box extends MobileObject implements Pushable{
         return "box";
     }
 
-    @Override
-    public Point2D getPosition() {
-        return super.getPosition();
-    }
 
     @Override
     public int getLayer() {
         return 10;
-    }
-
-
-    @Override
-    public void move(Direction d) {
-        Point2D next = getPosition().plus(d.asVector()); //calcular nova posicao atraves da antiga e do vetor 
-        setPosition(next);
     }
 
     @Override 

@@ -14,10 +14,6 @@ public class CrackedWall extends GameObject {
         return "cracked-wall";
     }
 
-    @Override
-    public Point2D getPosition() {
-        return super.getPosition();
-    }
 
     @Override
     public int getLayer() {

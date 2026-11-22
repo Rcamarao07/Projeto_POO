@@ -14,12 +14,12 @@ import java.util.Set;
 
 public class Room {
 
-    private List<GameObject> objects;
+    private final List<GameObject> objects;
     private String roomName;
     private Baba player;
     private int rows;
     private int cols;
-    private Set<WordType> activeRules= new HashSet<>();
+    private final Set<WordType> activeRules= new HashSet<>();
 
     public Room() {
         objects = new ArrayList<>();
@@ -226,18 +226,17 @@ public class Room {
     }
 
     public boolean checkWin(){
-        if(!this.hasRule(WordType.WIN)){ // se nao tiver a Win rule nao vale a pena verificar o resto dos objetos
-            return false;
-        }
-    
         Point2D posPlayer= this.getPlayer().getPosition(); 
         List<GameObject> objectsInPosPlayer = this.getObjectsAtPoint(posPlayer);
         for(GameObject o : objectsInPosPlayer){ // ver em todos os objectos no mesmo sitio que o Baba que sao box
-            if(o instanceof Box)
-                if( this.hasRule(WordType.WIN)) // verificar se estao na mesma posicao que o Baba e a rule de Win esta ativa
-                    return true;
+            if(o instanceof Flag){                                       // a bandeira ganha sempre
+                return true;
+            }
+            if(o instanceof Box && this.hasRule(WordType.WIN)){          // a Box so ganha com BOX IS WIN
+                return true;
+            }
         }
-        return false;
+        return false;  // nao esta em cima de nenhum objetivo
     }
 
     public boolean hasRuleConflict(){
