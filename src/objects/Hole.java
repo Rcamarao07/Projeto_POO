@@ -15,14 +15,10 @@ public class Hole extends GameObject {
         return "hole";
     }
 
-    @Override
-    public Point2D getPosition() {
-        return super.getPosition();
-    }
 
     @Override
     public int getLayer() {
-        return 5;
+        return 7;
     }
     
     public boolean isTransposable(){

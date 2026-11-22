@@ -10,30 +10,55 @@ import pt.iscte.poo.utils.Direction;
 
 public class GameEngine implements Observer {
 
-    private static GameEngine INSTANCE = new GameEngine();
+    private static final GameEngine INSTANCE = new GameEngine();
     private static final String ROOMS_DIRECTORY = "rooms";
 
     private Room currentRoom;
     private int lastTickProcessed = 0;
+    private int moves = 0;
+    private int level = 0;              // numero do nivel atual
+    private boolean gameOver = false;   // true quando ja nao ha mais niveis
 
     private GameEngine() {
-        currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room2.txt"));
-        updateGUI();
+        loadLevel(0);   // o jogo comeca sempre no nivel 0
     }
-
 	public static GameEngine getInstance() {
 		return INSTANCE;
 	}
 
+    // carrega o nivel n a partir do ficheiro rooms/roomN.txt.
+    // devolve false se o ficheiro nao existir (ou seja, acabaram os niveis).
+    private boolean loadLevel(int n) {
+        File f = new File(ROOMS_DIRECTORY + "/room" + n + ".txt");
+        if (!f.exists()) {
+            return false;
+        }
+        currentRoom = Room.readRoom(f);
+        level = n;
+        updateGUI();   // apaga as imagens do nivel antigo e mostra as do novo
+        ImageGUI.getInstance().setStatusMessage("Nivel " + level + " | Moves: " + moves);
+        return true;
+    }
+
     @Override
     public void update(Observed source) {
 
+        if (gameOver) {
+            return;   // o jogo acabou, ignora teclas e ticks
+        }
+
         if (ImageGUI.getInstance().wasKeyPressed()) {
             int k = ImageGUI.getInstance().keyPressed();
+            if (k == KeyEvent.VK_R) {   // tecla R: reinicia o nivel atual
+                loadLevel(level);
+            }
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k); 
                 Baba player= getPlayer(); //instanciar o Baba
-                currentRoom.move(player,d);
+                if (currentRoom.move(player, d)) {   // so conta se o Baba se mexeu mesmo
+                    moves++;                           // soma 1
+                    ImageGUI.getInstance().setStatusMessage("Nivel " + level + " | Moves: " + moves);
+                }
                 
             }
         }
@@ -42,7 +67,16 @@ public class GameEngine implements Observer {
             processTick();
         }
         currentRoom.updateRules();
-        currentRoom.checkWin();
+        if (currentRoom.hasRuleConflict()) {   // regras contraditorias (MOVE+STOP ou MOVE+WIN)
+            loadLevel(level);                  // reinicia o nivel
+            ImageGUI.getInstance().setStatusMessage("Regras em conflito! Nivel reiniciado");
+        }
+        if (currentRoom.checkWin()) {
+            if (!loadLevel(level + 1)) {   // tenta carregar o proximo nivel
+                gameOver = true;           // nao ha mais niveis
+                ImageGUI.getInstance().setStatusMessage("Fim do jogo! Total de movimentos: " + moves);
+            }
+        }
         ImageGUI.getInstance().update();
     }
 

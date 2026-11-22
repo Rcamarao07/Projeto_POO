@@ -14,13 +14,8 @@ public class Flag extends MobileObject{
     }
 
     @Override
-    public Point2D getPosition() {
-        return super.getPosition();
-    }
-
-    @Override
     public int getLayer() {
-        return 5;
+        return 15;
     }
 
     @Override 
@@ -29,7 +24,7 @@ public class Flag extends MobileObject{
     }
     
     public boolean isTransposable(){
-        return false;
+        return true;
     }
 
 

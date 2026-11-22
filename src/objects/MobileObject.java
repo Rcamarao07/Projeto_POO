@@ -11,12 +11,8 @@ public abstract class MobileObject extends GameObject {
         super(position,room);
     }
 
-    
-    public abstract String getName();
-        
-    public abstract int getLayer();
-
-    public abstract void move(Direction d);
-        
-
+    public void move(Direction d) {
+        Point2D next = getPosition().plus(d.asVector());
+        setPosition(next);
+    }
 }

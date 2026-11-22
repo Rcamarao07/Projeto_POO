@@ -16,11 +16,6 @@ public class Grass extends GameObject{
     }
 
     @Override
-    public Point2D getPosition() {
-        return super.getPosition();
-    }
-
-    @Override
     public int getLayer() {
         return 10;
     }

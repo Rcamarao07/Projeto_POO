@@ -6,12 +6,12 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Baba extends MobileObject {
 
-    private String direction = "r";
+    private String direction;
 
 
     public Baba(Point2D position,Room room,String direction) {
         super(position,room);
-        
+        setDirection(direction);
     }
 
     @Override
@@ -19,10 +19,6 @@ public class Baba extends MobileObject {
         return "baba-" + direction;
     }
 
-    @Override
-    public Point2D getPosition() {
-        return super.getPosition();
-    }
 
     @Override
     public int getLayer() {
@@ -30,8 +26,7 @@ public class Baba extends MobileObject {
     }
 
     public void move(Direction d) {
-        Point2D next = getPosition().plus(d.asVector()); //calcular nova posicao atraves da antiga e do vetor 
-        setPosition(next);
+        super.move(d);   // o MobileObject trata do movimento
         switch (d) {  // switch para conseguir mudar o sprite do baba
             case UP:    
             this.direction= "u";
@@ -52,7 +47,7 @@ public class Baba extends MobileObject {
     }
 
     public void setDirection(String d){
-        if(d!="u" || d!="d" || d!="l" || d!="r" ){
+        if(!d.equals("u") && !d.equals("d") && !d.equals("l") && !d.equals("r")){
             throw new IllegalArgumentException("Illegal Direction");
         }
         this.direction=d;
