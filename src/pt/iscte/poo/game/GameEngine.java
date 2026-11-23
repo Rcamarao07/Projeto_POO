@@ -26,11 +26,9 @@ public class GameEngine implements Observer {
 		return INSTANCE;
 	}
 
-    // carrega o nivel n a partir do ficheiro rooms/roomN.txt.
-    // devolve false se o ficheiro nao existir (ou seja, acabaram os niveis).
     private boolean loadLevel(int n) {
-        File f = new File(ROOMS_DIRECTORY + "/room" + n + ".txt");
-        if (!f.exists()) {
+        File f = new File(ROOMS_DIRECTORY + "/room" + n + ".txt");  // carrega o nivel n a partir do ficheiro rooms/roomN.txt
+        if (!f.exists()) { // devolve false se o ficheiro nao existir (ou seja, acabaram os niveis).
             return false;
         }
         currentRoom = Room.readRoom(f);
@@ -49,7 +47,7 @@ public class GameEngine implements Observer {
 
         if (ImageGUI.getInstance().wasKeyPressed()) {
             int k = ImageGUI.getInstance().keyPressed();
-            if (k == KeyEvent.VK_R) {   // tecla R: reinicia o nivel atual
+            if (k == KeyEvent.VK_R) {   // tecla r: reinicia o nivel atual
                 loadLevel(level);
             }
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
