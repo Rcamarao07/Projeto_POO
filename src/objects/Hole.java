@@ -24,4 +24,6 @@ public class Hole extends GameObject {
     public boolean isTransposable(){
         return true;
     }
+
+    
 }

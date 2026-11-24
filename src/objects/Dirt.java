@@ -24,4 +24,18 @@ public class Dirt extends GameObject {
         return true;
     }
 
+    @Override
+    public boolean isDestructible(){
+        return true;
+    }
+
+    @Override 
+    public void whenExploded(){
+        
+    }
+
+    
+
+
+
 }

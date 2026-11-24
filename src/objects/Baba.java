@@ -7,7 +7,7 @@ import pt.iscte.poo.utils.Point2D;
 public class Baba extends MobileObject {
 
     private String direction;
-
+    private boolean playerDied;
 
     public Baba(Point2D position,Room room,String direction) {
         super(position,room);
@@ -27,6 +27,9 @@ public class Baba extends MobileObject {
 
     public void move(Direction d) {
         super.move(d);   // o MobileObject trata do movimento
+    }
+
+    public void turn(Direction d){
         switch (d) {  // switch para conseguir mudar o sprite do baba
             case UP:    
             this.direction= "u";
@@ -51,5 +54,14 @@ public class Baba extends MobileObject {
             throw new IllegalArgumentException("Illegal Direction");
         }
         this.direction=d;
+    }
+
+    @Override 
+    public void whenExploded(){
+        playerDied=true;
+    }
+
+    public boolean getPlayerDied(){
+        return this.playerDied;
     }
 }

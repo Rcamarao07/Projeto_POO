@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 
 import objects.*;
+import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 import java.io.FileNotFoundException;
@@ -159,10 +160,15 @@ public class Room {
                 if(o instanceof Pushable){
                     Pushable push =(Pushable) o;
                     if (!push.push(d,obj)  ){
-                        return false; // Não conseguiu empurrar o que estava a frente
+                        return false; // Nao conseguiu empurrar o que estava a frente
                     }
                 }else{
                     return false;
+                }
+                if(o instanceof Tickable){
+                    Tickable tick = (Tickable) o;
+                    tick.tick();
+
                 }
             }
         }
@@ -218,7 +224,7 @@ public class Room {
                 }
             }
         }
-        System.out.println(activeRules);
+        //System.out.println(activeRules);
     }
 
     public boolean hasRule(WordType rule){
@@ -246,4 +252,20 @@ public class Room {
             return true;
         return false;
     }
+     public void tickAll(){
+        for(GameObject o: new ArrayList<>(objects)){ // esta parte do codigo trata a excecao Concurrent Modification, pois cria uma arrayList nova igual a objects assim nao estou a modificar objects
+            if(o instanceof Tickable && objects.contains(o)){
+                Tickable tick= (Tickable)o;
+                tick.tick();
+            }
+        }
+     }
+      public void removeObjectRoom(GameObject o){
+        objects.remove(o);
+        ImageGUI.getInstance().removeImage(o);
+      }
+
+      public boolean playerDied(){
+        return getPlayer().getPlayerDied();
+      }
 }

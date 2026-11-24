@@ -32,7 +32,6 @@ public class GameEngine implements Observer {
             return false;
         }
         currentRoom = Room.readRoom(f);
-        level = n;
         updateGUI();   // apaga as imagens do nivel antigo e mostra as do novo
         ImageGUI.getInstance().setStatusMessage("Nivel " + level + " | Moves: " + moves);
         return true;
@@ -53,6 +52,7 @@ public class GameEngine implements Observer {
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k); 
                 Baba player= getPlayer(); //instanciar o Baba
+                player.turn(d);
                 if (currentRoom.move(player, d)) {   // so conta se o Baba se mexeu mesmo
                     moves++;                           // soma 1
                     ImageGUI.getInstance().setStatusMessage("Nivel " + level + " | Moves: " + moves);
@@ -70,16 +70,21 @@ public class GameEngine implements Observer {
             ImageGUI.getInstance().setStatusMessage("Regras em conflito! Nivel reiniciado");
         }
         if (currentRoom.checkWin()) {
-            if (!loadLevel(level + 1)) {   // tenta carregar o proximo nivel
+            level++;
+            if (!loadLevel(level)) {   // tenta carregar o proximo nivel
                 gameOver = true;           // nao ha mais niveis
                 ImageGUI.getInstance().setStatusMessage("Fim do jogo! Total de movimentos: " + moves);
             }
         }
         ImageGUI.getInstance().update();
+        if(currentRoom.playerDied()){
+            levelRestart();
+        }
     }
 
     private void processTick() {
         lastTickProcessed++;
+        currentRoom.tickAll();
     }
 
     public void updateGUI() {
@@ -92,5 +97,9 @@ public class GameEngine implements Observer {
 
     public Baba getPlayer() {
         return currentRoom.getPlayer();
+    }
+
+    public void levelRestart(){
+        loadLevel(level);
     }
 }
