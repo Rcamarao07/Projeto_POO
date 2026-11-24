@@ -27,5 +27,7 @@ public class Flag extends MobileObject{
         return true;
     }
 
+    
+
 
 }

@@ -25,4 +25,11 @@ public class Grass extends GameObject{
         return true;
     }
 
+    
+    @Override 
+    public void whenExploded(){
+        
+    }
+    
+
 }

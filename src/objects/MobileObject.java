@@ -15,4 +15,9 @@ public abstract class MobileObject extends GameObject {
         Point2D next = getPosition().plus(d.asVector());
         setPosition(next);
     }
+
+    @Override 
+    public void whenExploded(){
+        super.getRoom().removeObjectRoom(this);
+    }
 }

@@ -29,6 +29,13 @@ public abstract class GameObject implements ImageTile {
 
     public abstract boolean isTransposable();
 
+    public boolean isDestructible(){
+        return false;
+    }
+
+    public void whenExploded(){
+        getRoom().removeObjectRoom(this);
+    }
 
     
 

@@ -24,5 +24,10 @@ public class CrackedWall extends GameObject {
         return true;
     }
 
+    @Override 
+    public void whenExploded(){
+        
+    }
+
    
 }

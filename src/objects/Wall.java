@@ -20,4 +20,11 @@ public class Wall extends GameObject {
     public boolean isTransposable(){
         return false;
     }
+
+    @Override 
+    public void whenExploded(){
+        super.getRoom().removeObjectRoom(this);
+        GameObject crackedWall = new CrackedWall(super.getPosition(),super.getRoom());
+        super.getRoom().addObject(crackedWall);
+    }
 }
