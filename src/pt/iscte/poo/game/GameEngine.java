@@ -2,7 +2,9 @@ package pt.iscte.poo.game;
 
 import java.awt.event.KeyEvent;
 import java.io.File;
-import objects.Baba;
+import java.net.Socket;
+
+import objects.*;
 import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.observer.Observed;
 import pt.iscte.poo.observer.Observer;
@@ -18,6 +20,8 @@ public class GameEngine implements Observer {
     private int moves = 0;
     private int level = 0;              // numero do nivel atual
     private boolean gameOver = false;   // true quando ja nao ha mais niveis
+    private HighScores highScores=new HighScores();
+    private int guest=0;
 
     private GameEngine() {
         loadLevel(0);   // o jogo comeca sempre no nivel 0
@@ -69,15 +73,17 @@ public class GameEngine implements Observer {
             loadLevel(level);                  // reinicia o nivel
             ImageGUI.getInstance().setStatusMessage("Regras em conflito! Nivel reiniciado");
         }
-        if (currentRoom.checkWin()) {
+        if (!gameOver && currentRoom.checkWin()) {
             level++;
             if (!loadLevel(level)) {   // tenta carregar o proximo nivel
                 gameOver = true;           // nao ha mais niveis
                 ImageGUI.getInstance().setStatusMessage("Fim do jogo! Total de movimentos: " + moves);
+                handleGameWin();
             }
         }
         ImageGUI.getInstance().update();
         if(currentRoom.playerDied()){
+            ImageGUI.getInstance().setStatusMessage("Jogador morreu! Nível reiniciado");
             levelRestart();
         }
     }
@@ -101,5 +107,19 @@ public class GameEngine implements Observer {
 
     public void levelRestart(){
         loadLevel(level);
+    }
+
+    public void handleGameWin(){
+        String playerName= ImageGUI.getInstance().askUser("Parabéns!! Insira o seu nome:");
+        if(playerName == null || playerName.trim().isEmpty()){
+            playerName= "Guest" + guest++;
+        }else{
+            playerName=playerName.trim();
+        }
+        int time = lastTickProcessed/2;
+        String score= playerName + ";" + moves + ";" + time;
+        this.highScores.saveBest(score,"highScores.txt");
+        ImageGUI.getInstance().showMessage("Top 10 High Scores", this.highScores.getTop10());
+        ImageGUI.getInstance().dispose();
     }
 }

@@ -64,4 +64,7 @@ public class Baba extends MobileObject {
     public boolean getPlayerDied(){
         return this.playerDied;
     }
+    public void setPlayerDied(boolean set){
+        this.playerDied=set;
+    }
 }
