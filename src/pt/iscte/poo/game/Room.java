@@ -36,6 +36,7 @@ public class Room {
 
     public void addObject(GameObject obj) {
         objects.add(obj);
+        ImageGUI.getInstance().addImage(obj);
     }
 
     public List<GameObject> getObjects() {
@@ -165,11 +166,10 @@ public class Room {
                 }else{
                     return false;
                 }
-                if(o instanceof Tickable){
-                    Tickable tick = (Tickable) o;
-                    tick.tick();
-
-                }
+            }
+            if(o instanceof Interactable){
+                Interactable interact = ((Interactable)o);
+                interact.interact(obj);
             }
         }
         obj.move(d);

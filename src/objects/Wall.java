@@ -23,8 +23,8 @@ public class Wall extends GameObject {
 
     @Override 
     public void whenExploded(){
-        super.getRoom().removeObjectRoom(this);
         GameObject crackedWall = new CrackedWall(super.getPosition(),super.getRoom());
+        super.getRoom().removeObjectRoom(this);
         super.getRoom().addObject(crackedWall);
     }
 }

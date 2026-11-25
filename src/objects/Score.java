@@ -1,0 +1,27 @@
+package objects;
+
+public class Score {
+    private int time;
+    private int moves;
+    private String name;
+
+    public Score(String score){
+        String[] scoreParts = score.split(";");
+        this.moves= Integer.parseInt(scoreParts [1]);
+        this.time = Integer.parseInt(scoreParts[2]);
+        this.name = scoreParts[0];
+    }
+
+    public int getTime(){
+        return this.time;
+    }
+
+    public int getMoves(){
+        return this.moves;
+    }
+
+    @Override 
+    public String toString(){
+        return name+";"+moves+";"+time;
+    }
+}

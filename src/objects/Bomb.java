@@ -44,6 +44,7 @@ public class Bomb extends MobileObject implements Pushable, Tickable {
         return;
        }
        tick++;
+       System.out.println(tick);
        if(tick>= BOMB_EXPLODES){
             explodes();
        }

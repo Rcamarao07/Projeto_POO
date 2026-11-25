@@ -2,7 +2,9 @@ package pt.iscte.poo.game;
 
 import java.awt.event.KeyEvent;
 import java.io.File;
-import objects.Baba;
+import java.net.Socket;
+
+import objects.*;
 import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.observer.Observed;
 import pt.iscte.poo.observer.Observer;
@@ -18,6 +20,8 @@ public class GameEngine implements Observer {
     private int moves = 0;
     private int level = 0;              // numero do nivel atual
     private boolean gameOver = false;   // true quando ja nao ha mais niveis
+    private HighScores highScores=new HighScores();
+    private int guest=0;
 
     private GameEngine() {
         loadLevel(0);   // o jogo comeca sempre no nivel 0
@@ -41,6 +45,7 @@ public class GameEngine implements Observer {
     public void update(Observed source) {
 
         if (gameOver) {
+            this.handleGameWin();
             return;   // o jogo acabou, ignora teclas e ticks
         }
 
@@ -78,6 +83,7 @@ public class GameEngine implements Observer {
         }
         ImageGUI.getInstance().update();
         if(currentRoom.playerDied()){
+            ImageGUI.getInstance().setStatusMessage("Jogador morreu! Nível reiniciado");
             levelRestart();
         }
     }
@@ -101,5 +107,18 @@ public class GameEngine implements Observer {
 
     public void levelRestart(){
         loadLevel(level);
+    }
+
+    public void handleGameWin(){
+        String playerName= ImageGUI.getInstance().askUser("Parabéns!! Insira o seu nome:");
+        if(playerName == null || playerName.trim().isEmpty()){
+            playerName= "Guest" + guest++;
+        }else{
+            playerName=playerName.trim();
+        }
+        int time = lastTickProcessed/2;
+        String score= playerName + ";" + moves + ";" + time;
+        this.highScores.saveBest(score,"highScores.txt");
+        this.gameOver=false;
     }
 }
