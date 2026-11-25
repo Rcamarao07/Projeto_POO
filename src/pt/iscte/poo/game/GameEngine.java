@@ -45,7 +45,6 @@ public class GameEngine implements Observer {
     public void update(Observed source) {
 
         if (gameOver) {
-            this.handleGameWin();
             return;   // o jogo acabou, ignora teclas e ticks
         }
 
@@ -74,11 +73,12 @@ public class GameEngine implements Observer {
             loadLevel(level);                  // reinicia o nivel
             ImageGUI.getInstance().setStatusMessage("Regras em conflito! Nivel reiniciado");
         }
-        if (currentRoom.checkWin()) {
+        if (!gameOver && currentRoom.checkWin()) {
             level++;
             if (!loadLevel(level)) {   // tenta carregar o proximo nivel
                 gameOver = true;           // nao ha mais niveis
                 ImageGUI.getInstance().setStatusMessage("Fim do jogo! Total de movimentos: " + moves);
+                handleGameWin();
             }
         }
         ImageGUI.getInstance().update();
@@ -119,6 +119,7 @@ public class GameEngine implements Observer {
         int time = lastTickProcessed/2;
         String score= playerName + ";" + moves + ";" + time;
         this.highScores.saveBest(score,"highScores.txt");
-        this.gameOver=false;
+        ImageGUI.getInstance().showMessage("Top 10 High Scores", this.highScores.getTop10());
+        ImageGUI.getInstance().dispose();
     }
 }

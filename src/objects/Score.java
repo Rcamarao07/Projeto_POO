@@ -20,6 +20,10 @@ public class Score {
         return this.moves;
     }
 
+    public String getName(){
+        return this.name;
+    }
+
     @Override 
     public String toString(){
         return name+";"+moves+";"+time;

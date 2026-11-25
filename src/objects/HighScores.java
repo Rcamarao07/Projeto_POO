@@ -28,10 +28,7 @@ public class HighScores {
                 return s1.getTime()-s2.getTime();
                 }
             });
-
-        
-        
-
+            saveScores("highScores.txt");
     }
 
     public void loadScores(String file){
@@ -43,9 +40,8 @@ public class HighScores {
                     Score score= new Score(scoreString);
                     scores.add(score);
                 }
-                sc.close();
             }
-
+            sc.close();
         }catch( FileNotFoundException e){
             System.out.println("Ficheiro não encontrado");
         }
@@ -63,4 +59,21 @@ public class HighScores {
             System.out.println("Ficheiro não encontrado");
         }
     }
+
+    public String getTop10() {
+        if (scores.isEmpty()) {
+            return "Ainda não existem pontuações registadas.";
+        }
+
+        String text = "";
+        int limit = Math.min(scores.size(), 10);
+
+        for (int i = 0; i < limit; i++) {
+            Score s = scores.get(i);
+            text += (i + 1) + ". " + s.getName() + " — " + s.getMoves() + " movimentos | " + s.getTime() + "s\n";
+        }
+
+        return text;
+    }
+    
 }
