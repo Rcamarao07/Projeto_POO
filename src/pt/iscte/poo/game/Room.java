@@ -18,6 +18,7 @@ public class Room {
     private final List<GameObject> objects;
     private String roomName;
     private Baba player;
+    private Ghost ghost;
     private int rows;
     private int cols;
     private final Set<WordType> activeRules= new HashSet<>();
@@ -137,6 +138,15 @@ public class Room {
                                 GameObject wordMove = new Words(position,r,WordType.MOVE);
                                 r.addObject(wordMove);
                                 break;
+                            case "acid":
+                                GameObject acid= new Acid(position, r);
+                                r.addObject(acid);
+                                break;
+                            case "ghost":
+                               Ghost ghost = new Ghost(position, r, partes[3]);
+                                r.addObject(ghost);
+                                r.ghost=ghost;
+                                break;
                             default:
                                 break;
                         }
@@ -157,7 +167,7 @@ public class Room {
         }
 
         for(GameObject o: getObjectsAtPoint(pos)){
-            if(!o.isTransposable()){
+            if(!o.blocks(obj)){
                 if(o instanceof Pushable){
                     Pushable push =(Pushable) o;
                     if (!push.push(d,obj)  ){
@@ -191,6 +201,11 @@ public class Room {
     public Baba getPlayer() {
         return player;
     }
+
+    public Ghost getGhost(){
+        return ghost;
+    }
+
     public Words getWordAt(Point2D pos){
         List<GameObject> objectsInPoint = getObjectsAtPoint(pos);
         for(GameObject o: objectsInPoint){
@@ -235,15 +250,13 @@ public class Room {
         Point2D posPlayer= this.getPlayer().getPosition(); 
         List<GameObject> objectsInPosPlayer = this.getObjectsAtPoint(posPlayer);
         for(GameObject o : objectsInPosPlayer){ // ver em todos os objectos no mesmo sitio que o Baba que sao box
-            if(o instanceof Flag){                                       // a bandeira ganha sempre
-                return true;
-            }
-            if(o instanceof Box && this.hasRule(WordType.WIN)){          // a Box so ganha com BOX IS WIN
+            if(o.isGoal()){                                       // a bandeira ganha sempre
                 return true;
             }
         }
         return false;  // nao esta em cima de nenhum objetivo
     }
+    
 
     public boolean hasRuleConflict(){
         if(hasRule(WordType.MOVE)&& hasRule(WordType.WIN))

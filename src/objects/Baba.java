@@ -58,7 +58,7 @@ public class Baba extends MobileObject {
 
     @Override 
     public void whenExploded(){
-        playerDied=true;
+        setPlayerDied(true);
     }
 
     public boolean getPlayerDied(){
@@ -67,4 +67,20 @@ public class Baba extends MobileObject {
     public void setPlayerDied(boolean set){
         this.playerDied=set;
     }
+
+    @Override
+    public void fallIntoHole(Hole hole){
+        setPlayerDied(true);
+    }
+
+    @Override
+    public void acid(Acid acid){
+        setPlayerDied(true);
+    }
+
+    @Override 
+    public void touchGhost(){
+        setPlayerDied(true);
+    }
+
 }

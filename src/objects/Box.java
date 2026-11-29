@@ -40,6 +40,17 @@ public class Box extends MobileObject implements Pushable{
         return false;
     }
 
+    @Override 
+    public void fallIntoHole(Hole hole){
+        super.getRoom().removeObjectRoom(hole);
+        super.getRoom().removeObjectRoom(this);
+    }
+
+    @Override
+    public boolean isGoal(){
+        return super.getRoom().hasRule(WordType.WIN);
+    }
+
     
     
 }

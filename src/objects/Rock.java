@@ -29,4 +29,10 @@ public class Rock extends MobileObject implements Pushable {
     public boolean push(Direction d, GameObject pusher){
         return super.getRoom().move(this,d);
     }
+
+    @Override
+    public void acid(Acid acid){
+        super.getRoom().removeObjectRoom(this);
+        super.getRoom().removeObjectRoom(acid);
+    }
 }

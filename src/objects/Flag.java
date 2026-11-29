@@ -2,7 +2,7 @@ package objects;
 import pt.iscte.poo.game.Room;
 import pt.iscte.poo.utils.*;
 
-public class Flag extends MobileObject{
+public class Flag extends MobileObject implements Interactable{
 
     public Flag(Point2D position,Room room) {
        super(position,room);
@@ -25,6 +25,21 @@ public class Flag extends MobileObject{
     
     public boolean isTransposable(){
         return true;
+    }
+
+    @Override
+    public void interact(MobileObject obj){
+        obj.reachFlag();
+    }
+
+    @Override
+    public boolean isGoal(){
+        return true;
+    }
+
+    @Override
+    public void touchGhost(){
+        super.getRoom().getPlayer().setPlayerDied(true);
     }
 
     

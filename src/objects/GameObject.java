@@ -37,6 +37,20 @@ public abstract class GameObject implements ImageTile {
         getRoom().removeObjectRoom(this);
     }
 
+    public boolean blocks(MobileObject mover) {
+        return isTransposable();
+    }
+
+    public boolean isGoal(){
+        return false;
+    }
+
+    public void touchGhost(){
+        
+    }
+
+
+    
     
 
 }
