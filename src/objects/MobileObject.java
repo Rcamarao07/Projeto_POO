@@ -16,8 +16,19 @@ public abstract class MobileObject extends GameObject {
         setPosition(next);
     }
 
-    @Override 
-    public void whenExploded(){
+   
+    public boolean canPassWalls(){
+        return false;
+    }
+
+    public void fallIntoHole(Hole hole){
         super.getRoom().removeObjectRoom(this);
     }
+
+    public void acid(Acid acid){}
+
+    public void reachFlag(){}
+
+    
+
 }

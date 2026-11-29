@@ -56,8 +56,13 @@ public class GameEngine implements Observer {
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k); 
                 Baba player= getPlayer(); //instanciar o Baba
+                Ghost ghost= getGhost();
                 player.turn(d);
-                if (currentRoom.move(player, d)) {   // so conta se o Baba se mexeu mesmo
+                if (currentRoom.move(player, d)) {  // so conta se o Baba se mexeu mesmo
+                    if(ghost!=null){
+                        ghost.turn(d.opposite());
+                        currentRoom.move(ghost, d.opposite());
+                    }
                     moves++;                           // soma 1
                     ImageGUI.getInstance().setStatusMessage("Nivel " + level + " | Moves: " + moves);
                 }
@@ -103,6 +108,10 @@ public class GameEngine implements Observer {
 
     public Baba getPlayer() {
         return currentRoom.getPlayer();
+    }
+
+    public Ghost getGhost(){
+        return currentRoom.getGhost();
     }
 
     public void levelRestart(){

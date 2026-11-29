@@ -27,4 +27,9 @@ public class Wall extends GameObject {
         super.getRoom().removeObjectRoom(this);
         super.getRoom().addObject(crackedWall);
     }
+
+    @Override 
+    public boolean blocks(MobileObject obj){
+        return obj.canPassWalls();
+    }
 }

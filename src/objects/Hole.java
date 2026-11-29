@@ -26,15 +26,8 @@ public class Hole extends GameObject implements Interactable {
     }
 
     @Override 
-    public void interact(GameObject obj){
-        if(obj instanceof Baba)
-        super.getRoom().getPlayer().setPlayerDied(true);
-        if(obj instanceof Box){
-        super.getRoom().removeObjectRoom(this);
-        super.getRoom().removeObjectRoom(obj);
-        }
-        
-
+    public void interact(MobileObject obj){
+        obj.fallIntoHole(this);
     }
 
     
