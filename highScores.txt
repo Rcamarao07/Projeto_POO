@@ -1,3 +1,9 @@
+Guest;148;29
 Camarão;148;52
+Guest0;150;34
 Camarão2;150;34
 Camarão3;156;34
+Guest0;158;30
+Guest;160;66
+Guest0;183;39
+Guest;202;37

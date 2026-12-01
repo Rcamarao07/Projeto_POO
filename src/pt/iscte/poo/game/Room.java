@@ -62,7 +62,7 @@ public class Room {
                 r.rows=rows;
                 for(int i=0;i<rows;i++){
                     reader= sc.nextLine();
-                    for(int j=0;j<cols;j++){
+                    for(int j=0;j<cols;j++){ // Vai escrever todos os Objetos que sao escritos com caracteres no mapa 
                         Point2D point= new Point2D(j,i);
                         r.addObject(new Dirt(point,r)); 
                         
@@ -89,14 +89,14 @@ public class Room {
                     }
                 }
                     
-                    while (sc.hasNextLine()) {
+                    while (sc.hasNextLine()) { 
                         reader=sc.nextLine().trim();
-                        if (reader.isEmpty()){
+                        if (reader.isEmpty()){ // Trata da linha vazia que ha na segunda parte do mapa
                             continue;
                         }
-                        String[] partes = reader.split(",");
-                        Point2D position= new Point2D(Integer.parseInt(partes[1]),Integer.parseInt(partes[2]));
-                        switch (partes[0]) {
+                        String[] partes = reader.split(","); // Parte a string apra conseguir obter o nome e sua posicao
+                        Point2D position= new Point2D(Integer.parseInt(partes[1]),Integer.parseInt(partes[2])); // Cria o ponto na posicao obtida 
+                        switch (partes[0]) { // Adiciona todos os Objetos que estao na segunda parte do ficheiro do mapa
                             case "baba":
                                 Baba baba=new Baba(position,r,partes[3]);
                                 r.addObject(baba);
@@ -161,8 +161,8 @@ public class Room {
 }
 
     public boolean move(MobileObject obj, Direction d){
-        Point2D pos= obj.getPosition().plus(d.asVector());
-        if(!isInside(pos)){
+        Point2D pos= obj.getPosition().plus(d.asVector()); // Obtem a nova posicao
+        if(!isInside(pos)){ // Se estiver fora da grelha nao mexe
             return false;
         }
 
@@ -177,8 +177,8 @@ public class Room {
                     return false;
                 }
             }
-            if(o instanceof Interactable){
-                Interactable interact = ((Interactable)o);
+            if(o instanceof Interactable){ // Verifica se e um Interactable
+                Interactable interact = ((Interactable)o); // Cast para utilizar a funcao
                 interact.interact(obj);
             }
         }
@@ -217,7 +217,7 @@ public class Room {
     }
 
     public void checkRules(Point2D subjectPoint, Point2D propertyPoint){
-        Words subject = getWordAt(subjectPoint); // ver o sujeito, so deve ser box, mas meti para ser mais facil o codigo
+        Words subject = getWordAt(subjectPoint); // ver o sujeito so deve ser box mas meti para ser mais polimorfo o codigo
         Words property = getWordAt(propertyPoint); // ver a propriedade que esta ha frente do IS
         if(subject == null || property == null){ // check
             return;
@@ -243,14 +243,14 @@ public class Room {
     }
 
     public boolean hasRule(WordType rule){
-        return activeRules.contains(rule);
+        return activeRules.contains(rule); // Verificar se a Room atual contem a regra
     }
 
     public boolean checkWin(){
         Point2D posPlayer= this.getPlayer().getPosition(); 
         List<GameObject> objectsInPosPlayer = this.getObjectsAtPoint(posPlayer);
-        for(GameObject o : objectsInPosPlayer){ // ver em todos os objectos no mesmo sitio que o Baba que sao box
-            if(o.isGoal()){                                       // a bandeira ganha sempre
+        for(GameObject o : objectsInPosPlayer){ 
+            if(o.isGoal()){   // Ver se o Objeto e um objetivo
                 return true;
             }
         }
@@ -259,26 +259,26 @@ public class Room {
     
 
     public boolean hasRuleConflict(){
-        if(hasRule(WordType.MOVE)&& hasRule(WordType.WIN))
+        if(hasRule(WordType.MOVE)&& hasRule(WordType.WIN)) // Se tiver duas regras conflictuosas reinicia
             return true;
         if(hasRule(WordType.STOP)&& hasRule(WordType.MOVE))
             return true;
         return false;
     }
      public void tickAll(){
-        for(GameObject o: new ArrayList<>(objects)){ // esta parte do codigo trata a excecao Concurrent Modification, pois cria uma arrayList nova igual a objects assim nao estou a modificar objects
+        for(GameObject o: new ArrayList<>(objects)){ // esta parte do codigo trata a excecao Concurrent Modification pois cria uma arrayList nova igual a objects assim nao estou a modificar objects
             if(o instanceof Tickable && objects.contains(o)){
-                Tickable tick= (Tickable)o;
+                Tickable tick= (Tickable)o; // Avisa todos os Tickable para dar tick
                 tick.tick();
             }
         }
      }
-      public void removeObjectRoom(GameObject o){
+      public void removeObjectRoom(GameObject o){ // remove o Objeto da Room
         objects.remove(o);
         ImageGUI.getInstance().removeImage(o);
       }
 
-      public boolean playerDied(){
+      public boolean playerDied(){ // Returna se o BABA morreu
         return getPlayer().getPlayerDied();
       }
 }

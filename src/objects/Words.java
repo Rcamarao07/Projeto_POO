@@ -6,8 +6,8 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Words extends MobileObject implements Pushable {
 
-    private final WordType word;
-    public Words(Point2D position,Room room,WordType word) {
+    private final WordType word; // Para guardar o WordType
+    public Words(Point2D position,Room room,WordType word) { 
         super(position,room);
         this.word=word;
     }
@@ -32,7 +32,7 @@ public class Words extends MobileObject implements Pushable {
 
     @Override
     public boolean push(Direction d,GameObject pusher){
-        if(pusher instanceof Words){
+        if(pusher instanceof Words){ // Uma WORD nao pode empurrar outra WORD
             return false;
         }
         return super.getRoom().move(this,d);

@@ -28,18 +28,18 @@ public class Flag extends MobileObject implements Interactable{
     }
 
     @Override
-    public void interact(MobileObject obj){
+    public void interact(MobileObject obj){ // interact especifico da FLAG
         obj.reachFlag();
     }
 
     @Override
-    public boolean isGoal(){
+    public boolean isGoal(){ // É um objetivo pois pode-se ganhar ao tocar na FLAG
         return true;
     }
 
     @Override
     public void touchGhost(){
-        super.getRoom().getPlayer().setPlayerDied(true);
+        super.getRoom().getPlayer().setPlayerDied(true); // o GHOST ao tocar na FLAG mata o BABA
     }
 
     

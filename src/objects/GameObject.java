@@ -34,18 +34,18 @@ public abstract class GameObject implements ImageTile {
     }
 
     public void whenExploded(){
-        getRoom().removeObjectRoom(this);
+        getRoom().removeObjectRoom(this); // Caso geral com a interacao com a BOMB
     }
 
     public boolean blocks(MobileObject mover) {
-        return isTransposable();
+        return isTransposable(); // Caso geral para a verificao se e passavel
     }
 
     public boolean isGoal(){
-        return false;
+        return false; // Caso geral
     }
 
-    public void touchGhost(){
+    public void touchGhost(){ // Caso geral
         
     }
 

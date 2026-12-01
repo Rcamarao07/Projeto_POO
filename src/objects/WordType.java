@@ -10,8 +10,8 @@ public enum WordType {
     BOX("word-box",WordProperty.SUBJECT);
 
 
-    private final String word;
-    private final WordProperty property;
+    private final String word; // Nome da WORD
+    private final WordProperty property; // Propriedade da WORD
 
     private WordType(String word,WordProperty property){
         this.word=word;
