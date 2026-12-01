@@ -23,7 +23,7 @@ Imagens geradas pela IA (pasta images):
 - bomb-lit.gif, explosion.gif
 - box-sink-1.gif, box-sink-2.gif, box-sink-3.gif
 - rock-melt-1.gif, rock-melt-2.gif, rock-melt-3.gif
-- word-rock.gif, word-play.gif, word-rules.gif   [APAGAR se não usaram estas]
+- word-rock.gif, word-play.gif, word-rules.gif
 
 Brainstorming e explicações:
 - Ideias para a parte criativa: menu interativo, ROCK como palavra-sujeito, animações
