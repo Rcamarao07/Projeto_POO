@@ -26,12 +26,14 @@ public abstract class Effect extends GameObject implements Tickable {
         return true;
     }
 
-    // a cada tick envelhece; quando chega ao fim, remove-se do nivel
+    // a cada tick envelhece; no ultimo tick remove-se do nivel
+    // (a idade nunca passa de duration-1, para o getName() pedir sempre uma imagem que existe)
     @Override
     public void tick() {
-        age++;
-        if (age >= duration) {
+        if (age + 1 >= duration) {
             getRoom().removeObjectRoom(this);
+        } else {
+            age++;
         }
     }
 
