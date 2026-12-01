@@ -8,7 +8,7 @@ import java.util.Scanner;
 
 public class HighScores {
     
-    private ArrayList<Score> scores = new ArrayList<>();
+    private final ArrayList<Score> scores = new ArrayList<>();
 
     public void saveBest(String newScoreString,String file){ 
         if(newScoreString == null || newScoreString.trim().isEmpty()){ // verificar se esta vazia ou nula
@@ -38,7 +38,6 @@ public class HighScores {
                     scores.add(score);  // Adiciona
                 }
             }
-            sc.close();
         }catch( FileNotFoundException e){ // Excecao do ficheiro
             System.out.println("Ficheiro não encontrado");
         }
@@ -51,22 +50,21 @@ public class HighScores {
             for(int i=0;i<min;i++){
                 pw.println(scores.get(i)); // Imprimir no ficheiro
             }
-            pw.close();
         }catch(FileNotFoundException e){ //Excecao do ficheiro
             System.out.println("Ficheiro não encontrado");
         }
     }
 
     public String getTop10() {
-        if (scores.isEmpty()) { // Verificacao
+        if (scores.isEmpty()) { // verificacao
             return "Ainda não existem pontuações registadas.";
         }
-        String text = ""; // Criacao de String para depois adicionar coisas
-        int limit = Math.min(scores.size(), 10); // Verifica o minimo entre o tamanho do scores(ArrayList de Scores) e 10(Caso base)
+        String text = ""; // criacao de String para depois adicionar coisas
+        int limit = Math.min(scores.size(), 10); // verifica o minimo entre o tamanho do scores(ArrayList de Scores) e 10(Caso base)
 
-        for (int i = 0; i < limit; i++) { // Ver ate ao limite
-            Score s = scores.get(i); // Retirar o score
-            text += (i + 1) + ". " + s.getName() + " — " + s.getMoves() + " movimentos | " + s.getTime() + "s\n"; // Acrescentar ao text para depois devolver tudo
+        for (int i = 0; i < limit; i++) { // ver ate ao limite
+            Score s = scores.get(i); // tetirar o score
+            text += (i + 1) + ". " + s.getName() + " — " + s.getMoves() + " movimentos | " + s.getTime() + "s\n"; // screscentar ao text para depois devolver tudo
         }
 
         return text;

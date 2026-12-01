@@ -1,0 +1,17 @@
+11,9
+XXXXXXXXXXX
+X         X
+X @       X
+X         X
+X         X
+X         X
+X         X
+X         X
+XXXXXXXXXXX
+
+baba,2,2,r
+box,8,2
+wordBox,2,5
+wordIs,3,5
+wordRules,4,5
+wordPlay,7,5

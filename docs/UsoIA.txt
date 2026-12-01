@@ -1,0 +1,34 @@
+DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
+Projeto de Programação Orientada aos Objetos 2026/2027 - Box is Magic
+
+Grupo: [Nome e número do aluno 1] / [Nome e número do aluno 2]
+
+
+a) FERRAMENTA UTILIZADA E VERSÃO
+
+- Claude, da Anthropic, modelo Claude Opus 5.5, usado através da aplicação Claude (claude.ai).
+
+
+b) FINALIDADE DO USO
+
+1. Brainstorming geral, como ponto de partida para a realização do código.
+2. Apoio ao estudo: explicação de código, de conceitos de POO, de erros e de Git.
+   O código foi escrito pelos membros do grupo.
+3. Geração de imagens para o jogo.
+
+
+c) SECÇÕES E ELEMENTOS ONDE FOI UTILIZADA
+
+Imagens geradas pela IA (pasta images):
+- bomb-lit.gif, explosion.gif
+- box-sink-1.gif, box-sink-2.gif, box-sink-3.gif
+- rock-melt-1.gif, rock-melt-2.gif, rock-melt-3.gif
+- word-rock.gif, word-play.gif, word-rules.gif   [APAGAR se não usaram estas]
+
+Brainstorming e explicações:
+- Ideias para a parte criativa: menu interativo, ROCK como palavra-sujeito, animações
+  e níveis novos.
+- Explicação do código existente e dos erros encontrados nos Checkpoints 2 e 3.
+
+[APAGAR se não se aplicar:]
+- Níveis room3.txt e room4.txt desenhados com a ajuda da IA.

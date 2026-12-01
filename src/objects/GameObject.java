@@ -6,7 +6,7 @@ import pt.iscte.poo.utils.Point2D;
 
 public abstract class GameObject implements ImageTile {
     private Point2D position;
-    private Room room;
+    private final Room room;
     public GameObject(Point2D position,Room room) {
         this.position = position;
         this.room=room;
@@ -34,19 +34,30 @@ public abstract class GameObject implements ImageTile {
     }
 
     public void whenExploded(){
-        getRoom().removeObjectRoom(this); // Caso geral com a interacao com a BOMB
+        getRoom().removeObjectRoom(this);
     }
 
     public boolean blocks(MobileObject mover) {
-        return isTransposable(); // Caso geral para a verificao se e passavel
+        return isTransposable();
     }
 
     public boolean isGoal(){
-        return false; // Caso geral
+        return false;
     }
 
-    public void touchGhost(){ // Caso geral
+    public void touchGhost(){
         
+    }
+
+    // palavra-sujeito que representa este objeto nas regras (p.e. Box -> BOX).
+    // devolve null se o objeto nao for afetado por regras.
+    public WordType getSubject(){
+        return null;
+    }
+
+    // verifica se a regra "<o meu sujeito> IS property" esta ativa
+    public boolean hasProperty(WordType property){
+        return getSubject() != null && room.hasRule(getSubject(), property);
     }
 
 

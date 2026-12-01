@@ -1,0 +1,25 @@
+11,9
+XXXXXXXXXXX
+X   X     X
+X   X     X
+X   H     X
+X   X     X
+X   X     X
+X   X     X
+X   X     X
+XXXXXXXXXXX
+
+baba,1,1,r
+box,2,3
+wordBox,1,6
+wordIs,2,6
+wordMove,3,5
+rock,7,5
+rock,8,5
+rock,9,5
+rock,7,6
+rock,7,7
+wordWin,8,6
+wordRock,5,2
+wordIs,6,2
+wordStop,7,2

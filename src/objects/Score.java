@@ -1,11 +1,11 @@
 package objects;
 
 public class Score {
-    private int time;
-    private int moves;
-    private String name;
+    private final int time;
+    private final int moves;
+    private final String name;
 
-    public Score(String score){ // Construir um SCORE a partir de uma String
+    public Score(String score){ // construir um SCORE a partir de uma String
         String[] scoreParts = score.split(";"); 
         this.moves= Integer.parseInt(scoreParts [1]);
         this.time = Integer.parseInt(scoreParts[2]);
