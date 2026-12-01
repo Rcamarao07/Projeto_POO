@@ -29,13 +29,11 @@ public enum WordType {
         return this.property;
     }
 
-    // nome usado nos ficheiros dos niveis (p.e. BOX -> "wordBox", ROCK -> "wordRock")
     public String getFileName(){
-        return "word" + name().charAt(0) + name().substring(1).toLowerCase();
+        return "word" + name().charAt(0) + name().substring(1).toLowerCase();  // nome usado nos ficheiros dos niveis (BOX -> "wordBox")
     }
 
-    // devolve o WordType correspondente ao nome do ficheiro, ou null se nao existir
-    public static WordType fromFileName(String fileName){
+    public static WordType fromFileName(String fileName){  // devolve o WordType correspondente ao nome do ficheiro, ou null se nao existir
         for(WordType w : values()){
             if(w.getFileName().equals(fileName)){
                 return w;

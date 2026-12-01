@@ -16,10 +16,9 @@ public class Bomb extends MobileObject implements Pushable, Tickable {
         super(position,room);
     }
 
-    // a bomba pisca: alterna entre "bomb" e "bomb-lit" a cada tick
     @Override
     public String getName() {
-        if (lit && tick % 2 == 1) {
+        if (lit && tick % 2 == 1) { // a bomba pisca: alterna entre "bomb" e "bomb-lit" a cada tick
             return "bomb-lit";
         }
         return "bomb";
@@ -64,8 +63,7 @@ public class Bomb extends MobileObject implements Pushable, Tickable {
         }      
         super.getRoom().removeObjectRoom(this); // remover a BOMB
 
-        // efeito visual: uma explosao na casa da bomba e em cada vizinha
-        List<Point2D> explosionPoints = this.getPosition().getWideNeighbourhoodPoints();
+        List<Point2D> explosionPoints = this.getPosition().getWideNeighbourhoodPoints(); // efeito visual: uma explosao na casa da bomba e em cada vizinha
         explosionPoints.add(this.getPosition());
         for(Point2D point : explosionPoints){
             if(super.getRoom().isInside(point)){

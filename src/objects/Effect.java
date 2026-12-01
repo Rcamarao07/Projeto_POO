@@ -3,10 +3,8 @@ package objects;
 import pt.iscte.poo.game.Room;
 import pt.iscte.poo.utils.Point2D;
 
-// efeito visual temporario (explosao, caixa a cair no buraco, ...).
-// fica visivel durante alguns ticks e depois remove-se sozinho.
-// nao bloqueia ninguem e nao interage com os outros objetos.
-public abstract class Effect extends GameObject implements Tickable {
+
+public abstract class Effect extends GameObject implements Tickable {    // efeito visual temporario fica visivel durante alguns ticks e depois remove-se sozinho
 
     private final int duration;   // numero de ticks que o efeito dura (1 tick = 0,5 s)
     private int age = 0;          // ticks que ja passaram desde que o efeito apareceu
@@ -16,9 +14,8 @@ public abstract class Effect extends GameObject implements Tickable {
         this.duration = duration;
     }
 
-    // permite as subclasses saber em que frame da animacao estao
     protected int getAge() {
-        return age;
+        return age; // permite as subclasses saber em que frame da animacao estao
     }
 
     @Override
@@ -26,19 +23,15 @@ public abstract class Effect extends GameObject implements Tickable {
         return true;
     }
 
-    // a cada tick envelhece; no ultimo tick remove-se do nivel
-    // (a idade nunca passa de duration-1, para o getName() pedir sempre uma imagem que existe)
     @Override
-    public void tick() {
-        if (age + 1 >= duration) {
+    public void tick() { // a cada tick envelhece no ultimo tick remove-se do nivel
+        if (age + 1 >= duration) { // (a idade nunca passa de duration-1, para o getName() pedir sempre uma imagem que existe)
             getRoom().removeObjectRoom(this);
         } else {
             age++;
         }
     }
 
-    // um efeito nao e destruido por explosoes
     @Override
-    public void whenExploded() {
-    }
+    public void whenExploded() {}  // um efeito nao e destruido por explosoes
 }

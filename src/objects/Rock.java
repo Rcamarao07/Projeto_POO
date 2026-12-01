@@ -25,25 +25,24 @@ public class Rock extends MobileObject implements Pushable {
         return WordType.ROCK;
     }
 
-    // com ROCK IS WIN a pedra deixa-se pisar (para o Baba a poder alcancar)
+    
     @Override 
-    public boolean isTransposable(){
+    public boolean isTransposable(){  // com ROCK IS WIN a pedra deixa-se pisar (para o Baba a poder alcancar)
         return hasProperty(WordType.WIN) && !hasProperty(WordType.STOP);
     }
 
-    // por defeito a pedra e empurravel; com ROCK IS STOP passa a ser uma parede
+    
     @Override
-    public boolean push(Direction d, GameObject pusher){
+    public boolean push(Direction d, GameObject pusher){ // por defeito a pedra e empurravel; com ROCK IS STOP passa a ser uma parede
         if(hasProperty(WordType.STOP)){
             return false;
         }
         return super.getRoom().move(this,d);
     }
 
-    // com ROCK IS WIN tocar na pedra ganha o nivel
     @Override
     public boolean isGoal(){
-        return hasProperty(WordType.WIN);
+        return hasProperty(WordType.WIN); // com ROCK IS WIN tocar na pedra ganha o nivel
     }
 
     @Override

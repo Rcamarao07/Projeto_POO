@@ -227,8 +227,7 @@ public class Room {
         }
     }
 
-    // verifica se a regra "SUJEITO IS PROPRIEDADE" esta ativa (p.e. ROCK IS WIN)
-    public boolean hasRule(WordType subject, WordType property){
+    public boolean hasRule(WordType subject, WordType property){ // verifica se a regra "SUJEITO IS PROPRIEDADE" esta ativa (ROCK IS WIN)
         Set<WordType> properties = activeRules.get(subject); // conjunto de propriedades do sujeito (ou null)
         return properties != null && properties.contains(property); // verificar se a Room atual contem a regra
     }
@@ -245,8 +244,7 @@ public class Room {
     }
     
 
-    // ha conflito se algum sujeito for MOVE e ao mesmo tempo STOP ou WIN
-    public boolean hasRuleConflict(){
+    public boolean hasRuleConflict(){ // ha conflito se algum sujeito for MOVE e ao mesmo tempo STOP ou WIN
         for(Set<WordType> properties : activeRules.values()){ // cada sujeito e verificado separadamente
             if(properties.contains(WordType.MOVE) && (properties.contains(WordType.STOP) || properties.contains(WordType.WIN))){ // se tiver duas regras conflituosas reinicia
                 return true;
@@ -267,8 +265,8 @@ public class Room {
         ImageGUI.getInstance().removeImage(o);
       }
 
-      // verifica se o Baba esta em cima de algum objeto com a propriedade indicada (p.e. BOX IS PLAY)
-      public boolean playerOn(WordType property){
+      
+      public boolean playerOn(WordType property){ // verifica se o Baba esta em cima de algum objeto com a propriedade indicada
         for(GameObject o : getObjectsAtPoint(player.getPosition())){
             if(o.hasProperty(property)){
                 return true;

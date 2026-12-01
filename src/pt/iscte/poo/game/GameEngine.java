@@ -55,9 +55,8 @@ public class GameEngine implements Observer {
 		return INSTANCE;
 	}
 
-    // carrega o menu interativo (rooms/menu.txt)
-    private void loadMenu() {
-        inMenu = true;
+    private void loadMenu() { // carrega o menu interativo (rooms/menu.txt)
+        inMenu = true; 
         currentRoom = Room.readRoom(new File(MENU_FILE));
         updateGUI();
         ImageGUI.getInstance().setStatusMessage("MENU | Toca na Box: BOX IS RULES = regras, BOX IS PLAY = jogar");
@@ -74,8 +73,7 @@ public class GameEngine implements Observer {
         return true;
     }
 
-    // sai do menu e comeca o jogo no nivel 0
-    private void startGame() {
+    private void startGame() { // sai do menu e comeca o jogo no nivel 0
         inMenu = false;
         level = 0;
         moves = 0;
@@ -140,8 +138,7 @@ public class GameEngine implements Observer {
         }
     }
 
-    // no menu: tocar numa Box com PLAY comeca o jogo, com RULES mostra as regras
-    private void handleMenu() {
+    private void handleMenu() { // no menu: tocar numa Box com PLAY comeca o jogo, com RULES mostra as regras
         if (currentRoom.playerOn(WordType.PLAY)) {
             startGame();
         } else if (currentRoom.playerOn(WordType.RULES)) {
@@ -170,9 +167,8 @@ public class GameEngine implements Observer {
         return currentRoom.getGhost();
     }
 
-    // reinicia o nivel atual (ou o menu, se o jogador ainda estiver no menu)
-    public void levelRestart(){
-        if (inMenu) {
+    public void levelRestart(){   // reinicia o nivel atual (ou o menu, se o jogador ainda estiver no menu)
+        if (inMenu) {   // Verificao se esta no menu
             loadMenu();
         } else {
             loadLevel(level); // da restart no ultimo level guardado
@@ -190,14 +186,13 @@ public class GameEngine implements Observer {
         String score= playerName + ";" + moves + ";" + time;
         this.highScores.saveBest(score,"highScores.txt"); // dar Save ao Score no ficheiro
         ImageGUI.getInstance().showMessage("Top 10 High Scores", this.highScores.getTop10()); // mostrar a mensagem na tela
-        //ImageGUI.getInstance().dispose(); // retirar a tela do Jogo (Nao fecha o Jogo, apenas remove o ecra)
         this.startNewGame();
         
 
     }
 
-    private void startNewGame() { // utilizado para reiniciar o jogo quando se ganha (volta ao menu)
-        moves = 0;
+    private void startNewGame() { 
+        moves = 0;  // utilizado para reiniciar o jogo quando se ganha (volta ao menu)
         level = 0;
         gameOver = false;
         loadMenu(); // o startTick e marcado quando o jogador sair do menu (startGame)
