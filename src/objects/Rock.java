@@ -47,7 +47,7 @@ public class Rock extends MobileObject implements Pushable {
     }
 
     @Override
-    public void acid(Acid acid){
+    public void acid(Acid acid){ // caso especifico com o ACID
         super.getRoom().removeObjectRoom(this);
         super.getRoom().removeObjectRoom(acid);
         super.getRoom().addObject(new RockMelt(acid.getPosition(), super.getRoom())); // animacao da pedra a derreter

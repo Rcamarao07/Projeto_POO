@@ -46,7 +46,6 @@ public class GameEngine implements Observer {
     private boolean inMenu = true;       // true enquanto o jogador esta no menu
     private boolean gameOver = false;    // true quando ja nao ha mais niveis
     private final HighScores highScores=new HighScores();
-    private int guest=0;
 
     private GameEngine() {
         loadMenu();   // o jogo comeca sempre no menu
@@ -103,14 +102,14 @@ public class GameEngine implements Observer {
                 player.turn(d);
                 if (currentRoom.move(player, d)) {  // so conta se o Baba se mexeu mesmo
                     if(ghost!=null){
-                        ghost.turn(d.opposite());
+                        ghost.turn(d.opposite()); // o GHOST mexe-se ao contrario
                         currentRoom.move(ghost, d.opposite());
                     }
                     currentRoom.updateRules();
                     if (inMenu) {
                         handleMenu();
                     } else {
-                        moves++;                           // soma 1
+                        moves++; // soma 1 aos movimentos
                         ImageGUI.getInstance().setStatusMessage("Nivel " + level + " | Moves: " + moves);
                     }
                 }
@@ -176,21 +175,31 @@ public class GameEngine implements Observer {
         if (inMenu) {
             loadMenu();
         } else {
-            loadLevel(level);
+            loadLevel(level); // da restart no ultimo level guardado
         }
     }
 
     public void handleGameWin(){
-        String playerName= ImageGUI.getInstance().askUser("Parabens!! Insira o seu nome:");
-        if(playerName == null || playerName.trim().isEmpty()){
-            playerName= "Guest" + guest++;
+        String playerName= ImageGUI.getInstance().askUser("Parabens! Insira o seu nome:"); // pedir ao USER o seu nome para guardar
+        if(playerName == null || playerName.trim().isEmpty()){ // se o nome estiver vazio escreve Guest
+            playerName= "Guest";
         }else{
-            playerName=playerName.trim();
+            playerName=playerName.trim(); // escreve o nome sem espacos
         }
-        int time = (lastTickProcessed - startTick)/2;   // so conta o tempo desde que saiu do menu
+        int time = (lastTickProcessed - startTick)/2; // um tick sao 0,5 segundos; so conta o tempo desde que saiu do menu
         String score= playerName + ";" + moves + ";" + time;
-        this.highScores.saveBest(score,"highScores.txt");
-        ImageGUI.getInstance().showMessage("Top 10 High Scores", this.highScores.getTop10());
-        ImageGUI.getInstance().dispose();
+        this.highScores.saveBest(score,"highScores.txt"); // dar Save ao Score no ficheiro
+        ImageGUI.getInstance().showMessage("Top 10 High Scores", this.highScores.getTop10()); // mostrar a mensagem na tela
+        //ImageGUI.getInstance().dispose(); // retirar a tela do Jogo (Nao fecha o Jogo, apenas remove o ecra)
+        this.startNewGame();
+        
+
+    }
+
+    private void startNewGame() { // utilizado para reiniciar o jogo quando se ganha (volta ao menu)
+        moves = 0;
+        level = 0;
+        gameOver = false;
+        loadMenu(); // o startTick e marcado quando o jogador sair do menu (startGame)
     }
 }

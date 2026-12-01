@@ -13,8 +13,8 @@ public enum WordType {
     ROCK("word-rock",WordProperty.SUBJECT);
 
 
-    private final String word;
-    private final WordProperty property;
+    private final String word; // nome da WORD
+    private final WordProperty property; // propriedade da WORD
 
     private WordType(String word,WordProperty property){
         this.word=word;

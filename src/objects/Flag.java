@@ -33,7 +33,7 @@ public class Flag extends MobileObject implements Interactable{
     }
 
     @Override
-    public boolean isGoal(){ // É um objetivo pois pode-se ganhar ao tocar na FLAG
+    public boolean isGoal(){ // e um objetivo pois pode-se ganhar ao tocar na FLAG
         return true;
     }
 

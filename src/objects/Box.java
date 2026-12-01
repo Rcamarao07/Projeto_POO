@@ -28,7 +28,7 @@ public class Box extends MobileObject implements Pushable{
 
     @Override 
     public boolean isTransposable(){
-        if(hasProperty(WordType.STOP) || hasProperty(WordType.MOVE)){
+        if(hasProperty(WordType.STOP) || hasProperty(WordType.MOVE)){ // verifica as regras para ver se da para passar por dentro da BOX
             return false;
         }
         return true;
@@ -36,17 +36,14 @@ public class Box extends MobileObject implements Pushable{
 
     @Override
     public boolean push(Direction d, GameObject pusher){
-        if(hasProperty(WordType.STOP) ){
-            return false;
-        }
-        if(hasProperty(WordType.MOVE)){
+        if(hasProperty(WordType.MOVE)){ // se tiver a rule pode empurrar
            return super.getRoom().move(this, d);
         }
         return false;
     }
 
     @Override 
-    public void fallIntoHole(Hole hole){
+    public void fallIntoHole(Hole hole){ // interacao especifica para o HOLE
         super.getRoom().removeObjectRoom(hole);
         super.getRoom().removeObjectRoom(this);
         super.getRoom().addObject(new BoxSink(hole.getPosition(), super.getRoom())); // animacao da caixa a afundar
@@ -54,7 +51,7 @@ public class Box extends MobileObject implements Pushable{
 
     @Override
     public boolean isGoal(){
-        return hasProperty(WordType.WIN);
+        return hasProperty(WordType.WIN); // para verificar se da para ganhar pela BOX
     }
 
     

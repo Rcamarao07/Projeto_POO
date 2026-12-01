@@ -49,7 +49,7 @@ public class Ghost extends MobileObject implements Interactable  {
     }
 
     public void setDirection(String d){
-        if(!d.equals("u") && !d.equals("d") && !d.equals("l") && !d.equals("r")){ // Para quando a direcao e lida a partir de uma String
+        if(!d.equals("u") && !d.equals("d") && !d.equals("l") && !d.equals("r")){ // para quando a direcao e lida a partir de uma String
             throw new IllegalArgumentException("Illegal Direction");
         }
         this.direction=d;
@@ -57,21 +57,21 @@ public class Ghost extends MobileObject implements Interactable  {
 
     @Override 
     public void whenExploded(){
-       super.getRoom().removeObjectRoom(this); // Interacao GHOST BOMB
+       super.getRoom().removeObjectRoom(this); // interacao GHOST BOMB
     }
 
     @Override
-    public boolean canPassWalls(){ // Porque pode passar paredes
+    public boolean canPassWalls(){ // porque pode passar paredes
         return true;
     }
 
     @Override 
     public void reachFlag(){
-        super.getRoom().getPlayer().setPlayerDied(true); // Caso especifico quando toca na FLAG
+        super.getRoom().getPlayer().setPlayerDied(true); // caso especifico quando toca na FLAG
     }
 
     @Override 
-    public void interact(MobileObject obj){ // Interact do GHOST
+    public void interact(MobileObject obj){ // interact do GHOST
         obj.touchGhost();
     }
 

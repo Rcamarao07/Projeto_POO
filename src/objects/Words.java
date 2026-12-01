@@ -6,7 +6,7 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Words extends MobileObject implements Pushable {
 
-    private final WordType word; // Para guardar o WordType
+    private final WordType word; // para guardar o WordType
     public Words(Point2D position,Room room,WordType word) { 
         super(position,room);
         this.word=word;
