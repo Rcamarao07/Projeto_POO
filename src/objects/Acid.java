@@ -28,15 +28,11 @@ public class Acid extends MobileObject implements Pushable,Interactable {
 
     @Override
     public boolean push(Direction d, GameObject pusher){
-        if(pusher instanceof Baba){
-            return false;
-        }
-
        return super.getRoom().move(this, d);
     }
 
     @Override
-    public void interact(MobileObject obj){
+    public void interact(MobileObject obj){ // interact do acid
         obj.acid(this);
     }
 }

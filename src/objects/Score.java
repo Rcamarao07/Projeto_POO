@@ -5,8 +5,8 @@ public class Score {
     private int moves;
     private String name;
 
-    public Score(String score){
-        String[] scoreParts = score.split(";");
+    public Score(String score){ // Construir um SCORE a partir de uma String
+        String[] scoreParts = score.split(";"); 
         this.moves= Integer.parseInt(scoreParts [1]);
         this.time = Integer.parseInt(scoreParts[2]);
         this.name = scoreParts[0];

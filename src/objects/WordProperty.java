@@ -1,7 +1,7 @@
 package objects;
 
 public enum WordProperty {
-    SUBJECT,
+    SUBJECT, // Enum para os 3 tipos de WORDS que pode haver 
     VERB,
     PROPERTY;
 }

@@ -53,34 +53,34 @@ public class Baba extends MobileObject {
         if(!d.equals("u") && !d.equals("d") && !d.equals("l") && !d.equals("r")){
             throw new IllegalArgumentException("Illegal Direction");
         }
-        this.direction=d;
+        this.direction=d; // dar set quando dou read a uma string
     }
 
     @Override 
     public void whenExploded(){
-        setPlayerDied(true);
+        setPlayerDied(true); // interacao com a BOMB
     }
 
-    public boolean getPlayerDied(){
-        return this.playerDied;
+    public boolean getPlayerDied(){ 
+        return this.playerDied; // funcao auxiliar para retornar se o BABA morreu
     }
     public void setPlayerDied(boolean set){
-        this.playerDied=set;
+        this.playerDied=set; // funcao auxiliar para dar set que o BABA morreu
     }
 
     @Override
     public void fallIntoHole(Hole hole){
-        setPlayerDied(true);
+        setPlayerDied(true); // interacao com o HOLE
     }
 
     @Override
     public void acid(Acid acid){
-        setPlayerDied(true);
+        setPlayerDied(true); // interacao com o ACID
     }
 
     @Override 
     public void touchGhost(){
-        setPlayerDied(true);
+        setPlayerDied(true); // interacao com o GHOST
     }
 
 }

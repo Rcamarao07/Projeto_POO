@@ -21,7 +21,7 @@ public class GameEngine implements Observer {
     private int level = 0;              // numero do nivel atual
     private boolean gameOver = false;   // true quando ja nao ha mais niveis
     private HighScores highScores=new HighScores();
-    private int guest=0;
+    private int startTick; // tick inicial de um jogo novo
 
     private GameEngine() {
         loadLevel(0);   // o jogo comeca sempre no nivel 0
@@ -60,10 +60,10 @@ public class GameEngine implements Observer {
                 player.turn(d);
                 if (currentRoom.move(player, d)) {  // so conta se o Baba se mexeu mesmo
                     if(ghost!=null){
-                        ghost.turn(d.opposite());
+                        ghost.turn(d.opposite()); // O GHOST mexe-se ao contrario
                         currentRoom.move(ghost, d.opposite());
                     }
-                    moves++;                           // soma 1
+                    moves++; // soma 1 aos movimentos
                     ImageGUI.getInstance().setStatusMessage("Nivel " + level + " | Moves: " + moves);
                 }
                 
@@ -115,20 +115,31 @@ public class GameEngine implements Observer {
     }
 
     public void levelRestart(){
-        loadLevel(level);
+        loadLevel(level); // Da restart no ultimo level guardado
     }
 
     public void handleGameWin(){
-        String playerName= ImageGUI.getInstance().askUser("Parabéns!! Insira o seu nome:");
-        if(playerName == null || playerName.trim().isEmpty()){
-            playerName= "Guest" + guest++;
+        String playerName= ImageGUI.getInstance().askUser("Parabéns! Insira o seu nome:"); // Pedir ao USER o seu nome para guardar
+        if(playerName == null || playerName.trim().isEmpty()){ // Se o nome tiver vazio Escreve Guest
+            playerName= "Guest";
         }else{
-            playerName=playerName.trim();
+            playerName=playerName.trim(); // Escreve o nome sem espacos
         }
-        int time = lastTickProcessed/2;
+        int time = lastTickProcessed/2; // Para contagem de tempo visto que um tick sao 0,5 segundos
         String score= playerName + ";" + moves + ";" + time;
-        this.highScores.saveBest(score,"highScores.txt");
-        ImageGUI.getInstance().showMessage("Top 10 High Scores", this.highScores.getTop10());
-        ImageGUI.getInstance().dispose();
+        this.highScores.saveBest(score,"highScores.txt"); // Dar Save ao Score no ficheiro
+        ImageGUI.getInstance().showMessage("Top 10 High Scores", this.highScores.getTop10()); // Mostrar a mensagem na tela
+        //ImageGUI.getInstance().dispose(); // Retirar a tela do Jogo (Nao fecha o Jogo, apenas remove o ecra)
+        this.startNewGame();
+        
+
+    }
+
+    private void startNewGame() { // Utilizado para reiniciar o Jogo quando se ganha
+        startTick = ImageGUI.getInstance().getTicks();   // marca o inicio
+        moves = 0;
+        level = 0;
+        gameOver = false;
+        loadLevel(0);
     }
 }

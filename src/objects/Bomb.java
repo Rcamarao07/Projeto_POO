@@ -9,9 +9,9 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Bomb extends MobileObject implements Pushable, Tickable {
     
-    private final int BOMB_EXPLODES=10;
-    private int tick=0;
-    private boolean lit=false;
+    private final int BOMB_EXPLODES=10; // numero de ticks ate explodir
+    private int tick=0; // contagem de ticks
+    private boolean lit=false; // boolean para so o BABA a acender
     public Bomb(Point2D position,Room room) {
         super(position,room);
     }
@@ -33,33 +33,33 @@ public class Bomb extends MobileObject implements Pushable, Tickable {
     @Override 
     public boolean push(Direction d,GameObject pusher){
         if(pusher instanceof Baba){
-            lit=true;
+            lit=true; // se o BABA empurrou entao acendeu
         }
         return super.getRoom().move(this,d);
     }
 
     @Override 
     public void tick(){
-       if(!lit){
+       if(!lit){ //verificao para acender a BOMB
         return;
        }
-       tick++;
-       System.out.println(tick);
-       if(tick>= BOMB_EXPLODES){
-            explodes();
+       tick++; // aumentar os ticks
+       //System.out.println(tick);
+       if(tick>= BOMB_EXPLODES){ // se tiver 10 ou mais ticks explode
+            this.explodes();
        }
     }
 
     public void explodes(){
     
-        List<Point2D> removePoints=  this.getPosition().getWideNeighbourhoodPoints();
-        for(Point2D point : removePoints){
-            List<GameObject> removeObjs= super.getRoom().getObjectsAtPoint(point);
-            for(GameObject removal :removeObjs){
+        List<Point2D> removePoints=  this.getPosition().getWideNeighbourhoodPoints(); // Lista de pontos nas posicoes adjacentes
+        for(Point2D point : removePoints){ 
+            List<GameObject> removeObjs= super.getRoom().getObjectsAtPoint(point); // Objeto no ponto x
+            for(GameObject removal :removeObjs){ // remover ou caso especifico do obj
                 removal.whenExploded();
             }
         }      
-        super.getRoom().removeObjectRoom(this);
+        super.getRoom().removeObjectRoom(this); // remover a BOMB
             
     }
 

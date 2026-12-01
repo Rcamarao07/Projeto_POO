@@ -26,7 +26,7 @@ public class Hole extends GameObject implements Interactable {
     }
 
     @Override 
-    public void interact(MobileObject obj){
+    public void interact(MobileObject obj){ // Interacao Base do HOLE
         obj.fallIntoHole(this);
     }
 

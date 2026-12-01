@@ -12,22 +12,22 @@ public abstract class MobileObject extends GameObject {
     }
 
     public void move(Direction d) {
-        Point2D next = getPosition().plus(d.asVector());
+        Point2D next = getPosition().plus(d.asVector()); // Caso base para tudo o que se move
         setPosition(next);
     }
 
    
     public boolean canPassWalls(){
-        return false;
+        return false; // Para verificar se passa ou nao por paredes
     }
 
     public void fallIntoHole(Hole hole){
-        super.getRoom().removeObjectRoom(this);
+        super.getRoom().removeObjectRoom(this); // Caso geral da interacao com o HOLE
     }
 
-    public void acid(Acid acid){}
+    public void acid(Acid acid){} // Caso geral com o ACID
 
-    public void reachFlag(){}
+    public void reachFlag(){} // Caso geral com a FLAG
 
     
 

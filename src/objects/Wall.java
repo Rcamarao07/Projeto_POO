@@ -22,14 +22,14 @@ public class Wall extends GameObject {
     }
 
     @Override 
-    public void whenExploded(){
+    public void whenExploded(){ // Interacao com a BOMB
         GameObject crackedWall = new CrackedWall(super.getPosition(),super.getRoom());
         super.getRoom().removeObjectRoom(this);
         super.getRoom().addObject(crackedWall);
     }
 
     @Override 
-    public boolean blocks(MobileObject obj){
+    public boolean blocks(MobileObject obj){ // Ver se o obj consegue passar a WALL
         return obj.canPassWalls();
     }
 }
