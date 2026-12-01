@@ -1,7 +1,7 @@
 DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
 Projeto de Programação Orientada aos Objetos 2026/2027 - Box is Magic
 
-Grupo: [Nome e número do aluno 1] / [Nome e número do aluno 2]
+Grupo: Caio Moure 138830 / Ricardo Camarão 138832
 
 
 a) FERRAMENTA UTILIZADA E VERSÃO
@@ -28,7 +28,5 @@ Imagens geradas pela IA (pasta images):
 Brainstorming e explicações:
 - Ideias para a parte criativa: menu interativo, ROCK como palavra-sujeito, animações
   e níveis novos.
-- Explicação do código existente e dos erros encontrados nos Checkpoints 2 e 3.
+- Explicação dos erros encontrados nos Checkpoints 2 e 3.
 
-[APAGAR se não se aplicar:]
-- Níveis room3.txt e room4.txt desenhados com a ajuda da IA.
