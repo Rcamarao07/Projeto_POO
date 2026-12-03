@@ -49,14 +49,11 @@ public abstract class GameObject implements ImageTile {
         
     }
 
-    // palavra-sujeito que representa este objeto nas regras (p.e. Box -> BOX).
-    // devolve null se o objeto nao for afetado por regras.
-    public WordType getSubject(){
-        return null;
+    public WordType getSubject(){ // palavra-sujeito que representa este objeto nas regras (p.e. Box -> BOX).
+        return null; // devolve null se o objeto nao for afetado por regras.
     }
 
-    // verifica se a regra "<o meu sujeito> IS property" esta ativa
-    public boolean hasProperty(WordType property){
+    public boolean hasProperty(WordType property){ // verifica se a regra "<o meu sujeito> IS property" esta ativa
         return getSubject() != null && room.hasRule(getSubject(), property);
     }
 
