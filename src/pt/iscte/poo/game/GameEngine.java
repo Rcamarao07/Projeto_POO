@@ -93,16 +93,19 @@ public class GameEngine implements Observer {
             if (k == KeyEvent.VK_R) {   // tecla r: reinicia o nivel atual (ou o menu)
                 levelRestart();
             }
+
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k); 
                 Baba player= getPlayer(); //instanciar o Baba
                 Ghost ghost= getGhost();
                 player.turn(d);
+
                 if (currentRoom.move(player, d)) {  // so conta se o Baba se mexeu mesmo
                     if(ghost!=null){
                         ghost.turn(d.opposite()); // o GHOST mexe-se ao contrario
                         currentRoom.move(ghost, d.opposite());
                     }
+                    
                     currentRoom.updateRules();
                     if (inMenu) {
                         handleMenu();
