@@ -29,7 +29,7 @@ public class Wall extends GameObject {
     }
 
     @Override 
-    public boolean blocks(MobileObject obj){ // ver se o obj consegue passar a WALL
+    public boolean letsPass(MobileObject obj){ // ver se o obj consegue passar a WALL
         return obj.canPassWalls();
     }
 }

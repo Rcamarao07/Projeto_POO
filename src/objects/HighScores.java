@@ -26,7 +26,7 @@ public class HighScores {
                 return s1.getTime()-s2.getTime();
                 }
             });
-        saveScores("highScores.txt");
+        saveScores(file);
     }
 
     public void loadScores(String file){

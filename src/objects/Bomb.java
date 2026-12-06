@@ -35,7 +35,7 @@ public class Bomb extends MobileObject implements Pushable, Tickable {
 
     @Override 
     public boolean push(Direction d,GameObject pusher){
-        if(pusher instanceof Baba){
+        if(pusher.canLightBomb()){
             lit=true; // se o BABA empurrou entao acendeu
         }
         return super.getRoom().move(this,d);

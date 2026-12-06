@@ -29,15 +29,11 @@ public abstract class GameObject implements ImageTile {
 
     public abstract boolean isTransposable();
 
-    public boolean isDestructible(){
-        return false;
-    }
-
     public void whenExploded(){
         getRoom().removeObjectRoom(this); // caso geral com a interacao com a BOMB
     }
 
-    public boolean blocks(MobileObject mover) {
+    public boolean letsPass(MobileObject mover) {
         return isTransposable(); // caso geral para a verificao se e passavel
     }
 
@@ -47,6 +43,13 @@ public abstract class GameObject implements ImageTile {
 
     public void touchGhost(){ // caso geral
         
+    }
+
+    public boolean canLightBomb(){
+        return false; // por defeito empurrar uma bomba nao a acende
+    }
+    public boolean canPushWords(){
+        return true; // por defeito qualquer objeto pode empurrar palavras
     }
 
     public WordType getSubject(){ // palavra-sujeito que representa este objeto nas regras (p.e. Box -> BOX).
