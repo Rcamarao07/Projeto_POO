@@ -155,7 +155,7 @@ public class Room {
         }
 
         for(GameObject o: getObjectsAtPoint(pos)){
-            if(!o.blocks(obj)){
+            if(!o.letsPass(obj)){
                 if(o instanceof Pushable){
                     Pushable push =(Pushable) o;
                     if (!push.push(d,obj)  ){

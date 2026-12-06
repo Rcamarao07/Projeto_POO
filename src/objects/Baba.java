@@ -83,4 +83,8 @@ public class Baba extends MobileObject {
         setPlayerDied(true); // interacao com o GHOST
     }
 
+    @Override
+    public boolean canLightBomb(){
+        return true; // so o BABA acende a bomba ao empurra-la
+    }
 }

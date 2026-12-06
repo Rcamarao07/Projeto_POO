@@ -36,12 +36,6 @@ public class Flag extends MobileObject implements Interactable{
     public boolean isGoal(){ // e um objetivo pois pode-se ganhar ao tocar na FLAG
         return true;
     }
-
-    @Override
-    public void touchGhost(){
-        super.getRoom().getPlayer().setPlayerDied(true); // o GHOST ao tocar na FLAG mata o BABA
-    }
-
     
 
 

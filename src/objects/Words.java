@@ -32,11 +32,14 @@ public class Words extends MobileObject implements Pushable {
 
     @Override
     public boolean push(Direction d,GameObject pusher){
-        if(pusher instanceof Words){ // uma WORD nao pode empurrar outra WORD
+        if(!pusher.canPushWords()){ // uma WORD nao pode empurrar outra WORD
             return false;
         }
         return super.getRoom().move(this,d);
     }
-
+    @Override
+    public boolean canPushWords(){
+        return false; // uma WORD nao pode empurrar outra WORD
+    }
 
 }
