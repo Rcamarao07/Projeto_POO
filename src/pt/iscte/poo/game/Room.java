@@ -52,6 +52,7 @@ public class Room {
 
         try(Scanner sc = new Scanner(f)){
             String reader;
+
             if(!sc.hasNextLine()){
                 return null;
             }
@@ -62,6 +63,7 @@ public class Room {
                 int cols=Integer.parseInt(tamanho[0]);
                 r.cols=cols;
                 r.rows=rows;
+
                 for(int i=0;i<rows;i++){
                     reader= sc.nextLine();
                     for(int j=0;j<cols;j++){ // vai escrever todos os Objetos que sao escritos com caracteres no mapa 
@@ -174,6 +176,7 @@ public class Room {
 
     public List<GameObject> getObjectsAtPoint(Point2D p){
         List<GameObject> objectsInPoint = new ArrayList<>();
+
         for(GameObject o:objects){
             if(o.getPosition().equals(p)){ // ver que objetos estao naquele ponto exato e adicionar a lista para dar return
                 objectsInPoint.add(o);
@@ -194,6 +197,7 @@ public class Room {
 
     public Words getWordAt(Point2D pos){
         List<GameObject> objectsInPoint = getObjectsAtPoint(pos);
+
         for(GameObject o: objectsInPoint){
             if(o instanceof Words){ // verificar se e word
                 return (Words)o; // dar cast para conseguir dar return a uma word
@@ -215,6 +219,7 @@ public class Room {
 
     public void updateRules(){
         activeRules.clear();
+
         for(GameObject o: objects){ 
             if(o instanceof Words){ // ver onde ha objetos words na room
                 Words word= (Words) o;  // fazer um cast para conseguir usar as funcoes da classe
@@ -235,6 +240,7 @@ public class Room {
     public boolean checkWin(){
         Point2D posPlayer= this.getPlayer().getPosition(); 
         List<GameObject> objectsInPosPlayer = this.getObjectsAtPoint(posPlayer);
+        
         for(GameObject o : objectsInPosPlayer){ 
             if(o.isGoal()){   // ver se o Objeto e um objetivo
                 return true;

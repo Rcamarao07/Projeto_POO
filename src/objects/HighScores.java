@@ -18,6 +18,7 @@ public class HighScores {
         scores.clear(); // para nao duplicar os scores
         scores.add(newScore); // adicionar o novo
         loadScores(file); // adicionar os antigos
+        
         scores.sort((s1,s2)->{ // ordenar os scores primeiro pelos moves e depois pelo tempo demorado
             if(s1.getMoves()!=s2.getMoves()){
                 return s1.getMoves()-s2.getMoves();
@@ -25,12 +26,13 @@ public class HighScores {
                 return s1.getTime()-s2.getTime();
                 }
             });
-            saveScores("highScores.txt");
+        saveScores("highScores.txt");
     }
 
     public void loadScores(String file){
         File f= new File(file); // criar o ficheiro
         try (Scanner sc = new Scanner(f)){
+            
             while(sc.hasNextLine()){  //  verificacao
                 String scoreString = sc.nextLine().trim(); //nova linha sem espacos no final
                 if(!scoreString.isEmpty()){ // verificacao
@@ -47,9 +49,11 @@ public class HighScores {
         File f= new File(file); // cria o ficheiro
         try(PrintWriter pw = new PrintWriter(f)){
             int min = Math.min(scores.size(),10); // verifica o minimo entre o tamanho do scores(ArrayList de Scores) e 10(Caso base)
+            
             for(int i=0;i<min;i++){
                 pw.println(scores.get(i)); // imprimir no ficheiro
             }
+            
         }catch(FileNotFoundException e){ //excecao do ficheiro
             System.out.println("Ficheiro nao encontrado");
         }
