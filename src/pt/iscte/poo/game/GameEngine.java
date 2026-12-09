@@ -170,7 +170,6 @@ public class GameEngine implements Observer {
         return currentRoom.getGhost();
     }
 
-
     public void levelRestart(){   // reinicia o nivel atual (ou o menu, se o jogador ainda estiver no menu)
         if (inMenu) {   // Verificao se esta no menu
             loadMenu();

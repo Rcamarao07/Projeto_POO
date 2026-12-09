@@ -29,6 +29,6 @@ public abstract class MobileObject extends GameObject {
 
     public void reachFlag(){} // caso geral com a FLAG
 
-    public void touchBroto(){}
+    
 
 }
