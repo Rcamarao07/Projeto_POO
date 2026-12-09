@@ -131,6 +131,10 @@ public class Room {
                                 r.addObject(ghost);
                                 r.ghost=ghost;
                                 break;
+                            case "broto":
+                                Broto broto = new Broto(position,r,partes[3]);
+                                r.addObject(broto);
+                                break;
                             default:
                                 WordType wordType = WordType.fromFileName(partes[0]); // qualquer palavra (wordBox, wordRock, ...)
                                 if(wordType != null){
