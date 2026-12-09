@@ -87,4 +87,8 @@ public class Baba extends MobileObject {
     public boolean canLightBomb(){
         return true; // so o BABA acende a bomba ao empurra-la
     }
+    @Override
+    public void touchBroto(){
+        setPlayerDied(true);
+    }
 }
